@@ -73,6 +73,26 @@ number from `results.jsonl` and writes `summary.json`, `documents.csv`,
 Header aliases live in `src/bom_intelligence/data/aliases.json`; pass `--aliases my.json`
 to `profile`/`analyze` to use your own.
 
+## Review ambiguous BOM fields
+
+Run a field-level review on a cell or a PowerPoint text shape. Known headers use the
+vocabulary directly. For an unresolved field, the command sends the selected evidence
+to an installed Ollama model on localhost. The output identifies the source locations
+and returns a proposed mapping, supported alternatives, or an abstention. These
+suggestions are for review and are separate from the batch output in `records.jsonl`.
+
+```bash
+uv run bom fixtures /tmp/bom-fixtures
+uv run bom map-field /tmp/bom-fixtures/excel/merged_header.xlsx --label 'BOM!C2' --context 'parent header=BOM!C1' --context 'value=BOM!C3' --model qwen2.5:14b
+uv run bom map-field /tmp/bom-fixtures/powerpoint/freeform_text.pptx --label 's1#6' --model qwen2.5:14b
+uv run bom evaluate-semantic tests/fixtures/semantic/cases.json --model qwen2.5:14b -o reports/semantic.json
+```
+
+`map-field` also accepts a JSON-serialized `SemanticRequest`. The evaluation compares
+exact vocabulary matching with model-assisted escalation on ten annotated synthetic
+cases. Each rate includes its numerator and denominator. Provider failures are counted
+separately from decisions to abstain.
+
 ## Development
 
 ```bash
