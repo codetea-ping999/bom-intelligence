@@ -45,7 +45,7 @@ Failure & Coverage Report
 
 ## Current status
 
-**Phase 0-2 implemented** (Gate 2 baseline PoC). Phase 3+ (AI semantic escalation) has not started.
+**Phase 0-2 implemented** (Gate 2 baseline PoC). The first Phase 3 contract is available in `bom_intelligence.extractor.semantic`. Pass a `SemanticRequest` and a `SemanticExtractor` to `extract_semantic(extractor, request)` to obtain typed mapping candidates with source evidence, request ID, and model identity. The batch pipeline still uses its deterministic extractors.
 
 See:
 - [ROADMAP.md](./ROADMAP.md)
