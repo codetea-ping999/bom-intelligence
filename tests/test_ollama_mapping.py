@@ -124,6 +124,8 @@ def test_blank_source_abstains_offline(http: MagicMock) -> None:
         ("量産価格", FieldCategory.COST, "production"),
         ("納期", FieldCategory.SCHEDULE, "delivery"),
         ("品番", FieldCategory.PART_NUMBER, None),
+        ("出図日：2028年4月2日", FieldCategory.SCHEDULE, "drawing"),
+        ("Part No: BR-2", FieldCategory.PART_NUMBER, None),
     ],
 )
 def test_known_headers_bypass_model(
@@ -229,3 +231,46 @@ def test_generic_label_alone_keeps_coarse_mapping(http: MagicMock) -> None:
     assert selected is not None and selected.field == FieldCategory.COST
     assert selected.subtype == "unknown" and result.identity.provider == "deterministic"
     http.assert_not_called()
+
+
+@pytest.mark.parametrize("texts", [("Mass production",), ("試作", "1,500.25"), ("量産", "")])
+def test_phase_without_field_context_abstains(http: MagicMock, texts: tuple[str, ...]) -> None:
+    result = map_field(OllamaExtractor("test"), request_for(*texts))
+    http.assert_not_called()
+    assert result.response.selected is None
+    assert result.response.warnings
+
+
+@pytest.mark.parametrize("context", ["USD 40", "出荷日", "2027.06.30"])
+def test_phase_with_context_reaches_provider(http: MagicMock, context: str) -> None:
+    reply(http, json.dumps({"selected": None, "alternatives": []}))
+    result = map_field(OllamaExtractor("test"), request_for("量産", context))
+    http.assert_called_once()
+    assert result.identity.provider == "ollama"
+
+
+@pytest.mark.parametrize(
+    ("phase", "price", "subtype"),
+    [
+        ("Mass production", "USD 40", "production"),
+        ("試作", "¥1,550", "prototype"),
+    ],
+)
+def test_phase_and_currency_value_identify_cost(
+    http: MagicMock, phase: str, price: str, subtype: str
+) -> None:
+    original = request_for(phase, price)
+    label, amount = original.evidence
+    request = SemanticRequest(
+        request_id="currency",
+        evidence=(label, ExtractionEvidence(field="value", source=amount.source)),
+    )
+    result = map_field(OllamaExtractor("test"), request)
+    http.assert_not_called()
+    selected = result.response.selected
+    assert selected is not None
+    assert (selected.field, selected.subtype, selected.evidence) == (
+        FieldCategory.COST,
+        subtype,
+        request.evidence,
+    )

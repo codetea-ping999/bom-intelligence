@@ -125,6 +125,7 @@ def test_map_native_cells_and_shapes(
         )
         == 0
     )
+    capsys.readouterr()
     first = observed.pop()
     assert [(e.field, e.source.cell_range) for e in first.evidence] == [
         ("label", "C2"),
@@ -143,6 +144,10 @@ def test_map_native_cells_and_shapes(
         )
         == 0
     )
-    assert observed.pop().evidence[0].source.shape_id == 6
+    result = SemanticExtractionResult.model_validate_json(capsys.readouterr().out)
+    assert not observed
+    assert result.response.selected is not None
+    assert result.response.selected.subtype == "delivery"
+    assert result.response.selected.evidence[0].source.shape_id == 6
     assert main(["map-field", spreadsheet, "--label", "BOM!A1:C2", "--model", "test"]) == 1
     assert "invalid cell" in capsys.readouterr().err

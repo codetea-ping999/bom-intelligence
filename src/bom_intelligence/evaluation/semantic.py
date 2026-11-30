@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, TypeAdapter
 
 from bom_intelligence.evaluation.harness import location_label
 from bom_intelligence.extractor.evidence import read_sources
-from bom_intelligence.extractor.mapping import deterministic_candidate
+from bom_intelligence.extractor.mapping import deterministic_response
 from bom_intelligence.extractor.semantic import (
     SemanticCandidate,
     SemanticExtractionError,
@@ -150,10 +150,11 @@ def evaluate_semantic(
     details: list[dict[str, object]] = []
     calls = errors = 0
     for case in cases:
-        initial = deterministic_candidate(case.request)
+        rule = deterministic_response(case.request)
+        initial = rule.selected if rule else None
         selected = initial
         error = None
-        if initial is None:
+        if rule is None:
             calls += 1
             try:
                 selected = extract_semantic(extractor, case.request).response.selected

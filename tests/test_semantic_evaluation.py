@@ -80,20 +80,20 @@ def test_metrics_distinguish_abstention_bad_citation_and_failure(cases: list[Sem
     provider = ControlledProvider()
     report = evaluate_semantic(cases, provider)
     assert report["cases"] == 10
-    assert report["provider_calls"] == len(provider.labels) == 7
+    assert report["provider_calls"] == len(provider.labels) == 5
     assert not {"Part No", "量産単価(円)", "納期"}.intersection(provider.labels)
     assert report["provider_errors"] == 1
     assert report["deterministic"]["field_mapping_accuracy"] == {
-        "numerator": 3,
+        "numerator": 4,
         "denominator": 6,
-        "rate": 0.5,
+        "rate": 0.6667,
     }
     assisted = report["assisted"]
-    assert assisted["field_mapping_accuracy"] == {"numerator": 5, "denominator": 6, "rate": 0.8333}
+    assert assisted["field_mapping_accuracy"] == {"numerator": 6, "denominator": 6, "rate": 1.0}
     assert assisted["false_positive_rate"] == {"numerator": 1, "denominator": 4, "rate": 0.25}
-    assert assisted["abstention_precision"] == {"numerator": 2, "denominator": 3, "rate": 0.6667}
+    assert assisted["abstention_precision"] == {"numerator": 2, "denominator": 2, "rate": 1.0}
     assert assisted["abstention_recall"] == {"numerator": 2, "denominator": 4, "rate": 0.5}
-    assert assisted["provenance_correctness"] == {"numerator": 4, "denominator": 6, "rate": 0.6667}
+    assert assisted["provenance_correctness"] == {"numerator": 5, "denominator": 7, "rate": 0.7143}
     errors = [row["provider_error"] for row in report["details"] if row["provider_error"]]
     assert errors == ["timeout"]
 
