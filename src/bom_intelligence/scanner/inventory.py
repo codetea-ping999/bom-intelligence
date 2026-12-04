@@ -8,23 +8,22 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
-import hashlib
 import os
-import stat as stat_module
 from collections import defaultdict
 from collections.abc import Iterable
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
+from bom_intelligence.file_io import NotRegularFileError, sha256_file
 from bom_intelligence.models.document import DocumentType, document_type_for_suffix
+
+DIRECTORY_UNREADABLE = "DIRECTORY_UNREADABLE"
 
 SUPPORTED_TYPES: frozenset[DocumentType] = frozenset(
     {DocumentType.XLSX, DocumentType.XLSM, DocumentType.PPTX}
 )
 """Types with a profiler today. Others are inventoried but marked unsupported."""
-
-_CHUNK = 1024 * 1024
 
 
 class ScanError(BaseModel):
@@ -51,20 +50,6 @@ class InventoryEntry(BaseModel):
     error: ScanError | None = None
 
 
-def _hash_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    if not stat_module.S_ISREG(path.lstat().st_mode):
-        raise ValueError("source must be a regular file")
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
-    fd = os.open(path, flags | getattr(os, "O_BINARY", 0))
-    with os.fdopen(fd, "rb") as handle:
-        if not stat_module.S_ISREG(os.fstat(handle.fileno()).st_mode):
-            raise ValueError("source must be a regular file")
-        while chunk := handle.read(_CHUNK):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def _iter_files(root: Path, errors: list[OSError], exclude: Path | None = None) -> Iterable[Path]:
     # Do not follow directory symlinks: avoids cycles and escaping the scan root.
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False, onerror=errors.append):
@@ -89,8 +74,8 @@ def _scan_one(root: Path, path: Path) -> InventoryEntry:
         mtime = (
             dt.datetime.fromtimestamp(stat.st_mtime, tz=dt.UTC).replace(microsecond=0).isoformat()
         )
-        sha = _hash_file(path)
-    except ValueError:
+        sha = sha256_file(path)
+    except NotRegularFileError:
         error = ScanError(code="NON_REGULAR_INPUT", message="source must be a regular file")
     except PermissionError as exc:
         error = ScanError(code="PERMISSION_DENIED", message=str(exc))
@@ -139,7 +124,7 @@ def scan_directory(root: Path, exclude: Path | None = None) -> list[InventoryEnt
                 sha256=None,
                 supported=False,
                 error=ScanError(
-                    code="DIRECTORY_UNREADABLE",
+                    code=DIRECTORY_UNREADABLE,
                     message=f"directory could not be listed; its files are missing: {err}",
                 ),
             )
