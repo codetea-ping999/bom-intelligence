@@ -63,6 +63,29 @@ def test_inventory_does_not_read_links_or_pipes(tmp_path: Path) -> None:
     assert all(result.error and result.error.code == "NON_REGULAR_INPUT" for result in results)
 
 
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="requires POSIX file types")
+@pytest.mark.parametrize("extension", ["xlsx", "pptx"])
+def test_direct_profile_rejects_links_and_pipes_before_parser(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, extension: str
+) -> None:
+    def unexpected_parser(*_args: object, **_kwargs: object) -> None:
+        pytest.fail("Office parser was called for a non-regular input")
+
+    monkeypatch.setattr(excel, "load_workbook", unexpected_parser)
+    monkeypatch.setattr(powerpoint, "Presentation", unexpected_parser)
+    outside = tmp_path / f"outside.{extension}"
+    outside.write_bytes(b"private")
+    linked = tmp_path / f"linked.{extension}"
+    linked.symlink_to(outside)
+    pipe = tmp_path / f"pipe.{extension}"
+    os.mkfifo(pipe)
+    profile = excel.profile_excel if extension == "xlsx" else powerpoint.profile_powerpoint
+    for path in (linked, pipe):
+        result = profile(path)
+        assert result.read_error is not None
+        assert result.read_error.code is FailureCode.UNREADABLE_FILE
+
+
 def test_shareable_report_exports_only_aggregate_statistics(
     tmp_path: Path, fixture_dir: Path
 ) -> None:
