@@ -10,6 +10,7 @@ import csv
 import datetime as dt
 import hashlib
 import os
+import stat as stat_module
 from collections import defaultdict
 from collections.abc import Iterable
 from pathlib import Path
@@ -52,7 +53,13 @@ class InventoryEntry(BaseModel):
 
 def _hash_file(path: Path) -> str:
     digest = hashlib.sha256()
-    with path.open("rb") as handle:
+    if not stat_module.S_ISREG(path.lstat().st_mode):
+        raise ValueError("source must be a regular file")
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    fd = os.open(path, flags | getattr(os, "O_BINARY", 0))
+    with os.fdopen(fd, "rb") as handle:
+        if not stat_module.S_ISREG(os.fstat(handle.fileno()).st_mode):
+            raise ValueError("source must be a regular file")
         while chunk := handle.read(_CHUNK):
             digest.update(chunk)
     return digest.hexdigest()
@@ -77,12 +84,14 @@ def _scan_one(root: Path, path: Path) -> InventoryEntry:
     sha: str | None = None
     error: ScanError | None = None
     try:
-        stat = path.stat()
+        stat = path.lstat()
         size = stat.st_size
         mtime = (
             dt.datetime.fromtimestamp(stat.st_mtime, tz=dt.UTC).replace(microsecond=0).isoformat()
         )
         sha = _hash_file(path)
+    except ValueError:
+        error = ScanError(code="NON_REGULAR_INPUT", message="source must be a regular file")
     except PermissionError as exc:
         error = ScanError(code="PERMISSION_DENIED", message=str(exc))
     except FileNotFoundError as exc:
