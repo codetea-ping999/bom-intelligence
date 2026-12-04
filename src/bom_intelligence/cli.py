@@ -104,6 +104,57 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_semantic(args: argparse.Namespace) -> int:
+    from bom_intelligence.extractor.mapping import map_field
+    from bom_intelligence.extractor.ollama import OllamaExtractor
+    from bom_intelligence.extractor.semantic import SemanticExtractionError, SemanticRequest
+
+    try:
+        extractor = OllamaExtractor(model=args.model)
+        if args.command == "map-field":
+            if args.request.suffix.lower() == ".json":
+                if args.label or args.context:
+                    raise ValueError("supply label and context inside the JSON request")
+                request = SemanticRequest.model_validate_json(args.request.read_bytes())
+            else:
+                from bom_intelligence.extractor.evidence import request_from_document
+
+                if not args.label:
+                    raise ValueError("Office documents require --label SHEET!CELL or sSLIDE#SHAPE")
+                context = []
+                for entry in args.context:
+                    role, sep, location = entry.partition("=")
+                    if not sep or not role.strip() or not location:
+                        raise ValueError("--context expects ROLE=LOCATION")
+                    context.append((role.strip(), location))
+                request = request_from_document(args.request, label=args.label, context=context)
+            print(map_field(extractor, request).model_dump_json(indent=2))
+            return 0
+
+        from bom_intelligence.evaluation.semantic import evaluate_semantic, load_semantic_cases
+
+        if args.output and args.output.resolve() == args.suite.resolve():
+            raise ValueError("the report path must differ from the input suite")
+        cases = load_semantic_cases(args.suite)
+        report = evaluate_semantic(cases, extractor)
+        text = json.dumps(report, ensure_ascii=False, indent=2)
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(text + "\n", encoding="utf-8")
+        else:
+            print(text)
+        if report["provider_errors"]:
+            print(
+                "semantic evaluation encountered provider errors; see report details",
+                file=sys.stderr,
+            )
+            return 1
+    except (OSError, ValueError, SemanticExtractionError) as exc:
+        print(f"{args.command}: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _cmd_report(args: argparse.Namespace) -> int:
     from bom_intelligence.pipeline import read_results
     from bom_intelligence.reporting import write_report
@@ -154,6 +205,29 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--gold", default="tests/fixtures/gold", help="gold JSON directory")
     evaluate.add_argument("--output", "-o", help="write full metrics JSON here")
     evaluate.set_defaults(func=_cmd_evaluate)
+
+    field = sub.add_parser("map-field", help="suggest a field mapping for human review")
+    field.add_argument("request", type=Path, help="Office document or a semantic request JSON")
+    field.add_argument("--label", help="target Excel cell or PowerPoint shape")
+    field.add_argument(
+        "--context",
+        action="append",
+        default=[],
+        metavar="ROLE=LOCATION",
+        help="supporting cell or shape, repeatable",
+    )
+    field.add_argument("--model", required=True, help="local Ollama model for ambiguous fields")
+    field.set_defaults(func=_cmd_semantic)
+
+    semantic_eval = sub.add_parser(
+        "evaluate-semantic", help="compare deterministic and assisted field mappings"
+    )
+    semantic_eval.add_argument("suite", type=Path, help="semantic evaluation suite JSON")
+    semantic_eval.add_argument(
+        "--model", required=True, help="local Ollama model for ambiguous fields"
+    )
+    semantic_eval.add_argument("--output", "-o", type=Path, help="write the JSON report here")
+    semantic_eval.set_defaults(func=_cmd_semantic)
 
     report = sub.add_parser("report", help="failure/complexity report from analyze results")
     report.add_argument("results_dir")
