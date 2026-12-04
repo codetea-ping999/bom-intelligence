@@ -193,15 +193,20 @@ def _evaluate(
         pred_by_pn: dict[str, list[GoldRecord]] = {}
         for item in predicted:
             pred_by_pn.setdefault(item.part_number, []).append(item)
-        doc_records_exact = len(predicted) == len(doc.records)
-        for g in doc.records:
+        # Reserve exact matches before assigning imperfect matches for duplicate part numbers.
+        matches: list[GoldRecord | None] = [None] * len(doc.records)
+        for index, g in enumerate(doc.records):
             candidates = pred_by_pn.get(g.part_number, [])
-            # Prefer an exact match among same-part-number predictions, else the first.
-            p: GoldRecord | None = next((c for c in candidates if c == g), None) or (
-                candidates[0] if candidates else None
-            )
-            if p is not None:
-                candidates.remove(p)
+            exact = next((c for c in candidates if c == g), None)
+            if exact is not None:
+                matches[index] = exact
+                candidates.remove(exact)
+        doc_records_exact = len(predicted) == len(doc.records)
+        for index, g in enumerate(doc.records):
+            candidates = pred_by_pn.get(g.part_number, [])
+            p = matches[index]
+            if p is None and candidates:
+                p = candidates.pop(0)
             if p is None:
                 doc_records_exact = False
                 continue
@@ -216,7 +221,12 @@ def _evaluate(
                     same = p.provenance.get(name) == g.provenance[name]
                     prov_ok += same
                     doc_records_exact &= same
-        success = s_ok and c_ok and doc_records_exact
+        success = (
+            s_ok
+            and c_ok
+            and doc_records_exact
+            and (doc.layout_hint is None or result.layout_hint == doc.layout_hint)
+        )
         docs_ok += success
         details.append(
             {
