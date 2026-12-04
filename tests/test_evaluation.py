@@ -64,6 +64,19 @@ def test_regression_changes_metric(run: tuple[Path, list[DocumentResult]]) -> No
     metrics = evaluate(broken, load_gold(GOLD))
     assert metrics["record_recall"] != 1.0
     assert metrics["document_success_rate"] != 1.0
+    assert metrics["field_exact_match"] != 1.0
+    assert metrics["provenance_accuracy"] != 1.0
+
+
+def test_missing_document_counts_against_field_and_provenance_accuracy(
+    run: tuple[Path, list[DocumentResult]],
+) -> None:
+    _, results = run
+    gold = [doc for doc in load_gold(GOLD) if doc.path == "excel/clean_table.xlsx"]
+    metrics = evaluate([r for r in results if r.path != gold[0].path], gold)
+    assert metrics["field_exact_match"] == 0.0
+    assert metrics["provenance_accuracy"] == 0.0
+    assert metrics["layout_hint_accuracy"] == 0.0
 
 
 def test_assessment_outcomes_exclude_documents_outside_gold(

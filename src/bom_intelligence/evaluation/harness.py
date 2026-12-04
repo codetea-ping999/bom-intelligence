@@ -167,10 +167,17 @@ def _evaluate(
     per_field: dict[str, list[int]] = {f: [0, 0] for f in RECORD_FIELDS}
     details: list[dict[str, object]] = []
     for doc in gold:
+        expected_records += len(doc.records)
+        for record in doc.records:
+            field_total += len(RECORD_FIELDS)
+            for name in RECORD_FIELDS:
+                per_field[name][1] += 1
+            prov_total += sum(name in record.provenance for name in PROVENANCE_FIELDS)
+        if doc.layout_hint is not None:
+            layout_total += 1
         result = by_path.get(doc.path)
         if result is None:
             details.append({"path": doc.path, "missing": True})
-            expected_records += len(doc.records)
             continue
         for assessment in result.assessments:
             outcome_counts[assessment.status.value] += 1
@@ -181,9 +188,7 @@ def _evaluate(
         strategy_ok += s_ok
         codes_ok += c_ok
         if doc.layout_hint is not None:
-            layout_total += 1
             layout_ok += result.layout_hint == doc.layout_hint
-        expected_records += len(doc.records)
         predicted_records += len(predicted)
         pred_by_pn: dict[str, list[GoldRecord]] = {}
         for item in predicted:
@@ -204,15 +209,12 @@ def _evaluate(
             for name in RECORD_FIELDS:
                 same = getattr(p, name) == getattr(g, name)
                 per_field[name][0] += same
-                per_field[name][1] += 1
                 field_ok += same
-                field_total += 1
                 doc_records_exact &= same
             for name in PROVENANCE_FIELDS:
                 if name in g.provenance:
                     same = p.provenance.get(name) == g.provenance[name]
                     prov_ok += same
-                    prov_total += 1
                     doc_records_exact &= same
         success = s_ok and c_ok and doc_records_exact
         docs_ok += success
