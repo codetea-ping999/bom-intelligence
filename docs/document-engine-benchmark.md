@@ -4,8 +4,11 @@ This records the [Phase 5 comparison](https://github.com/codetea-ping999/bom-int
 against the 19 generated fixtures and existing gold JSON from
 [Phase 2](https://github.com/codetea-ping999/bom-intelligence/issues/9).
 The comparison runs native BOM extraction, MarkItDown 0.1.9 and Docling 2.155.0.
-The first run used GitHub main at 05a6ed1. The follow-up used the working
-tree based on 8c12772, including its native PDF and OCR changes.
+The recorded run uses source revision
+[`bbc42c0`](https://github.com/codetea-ping999/bom-intelligence/commit/bbc42c051ae82b4b63af247ae1af568c41613c7a),
+Python 3.12, and locally prefetched model files. The per-fixture measurements,
+package versions, timings, memory use, and model hashes are in
+[document-engine-benchmark.json](document-engine-benchmark.json).
 
 ## Decision
 
@@ -46,6 +49,13 @@ business-field meaning.
 | PowerPoint text shape boxes | 2/2 | 0/2 | 2/2 |
 | Supplementary part IDs in review cases | 2/11 | 11/11 | 11/11 |
 | Hidden-sheet price emitted | No | Yes | Yes |
+| Initialization (ms) | 234.184 | 441.507 | 1684.363 |
+| Gold fixture median (ms) | 4.49 | 7.65 | 2.47 |
+| Gold batch conversion (ms) | 101.91 | 173.61 | 2740.33 |
+| Gold fixture peak RSS (MiB) | 68.531 | 152.141 | 705.391 |
+| Peak RSS including extension probes (MiB) | 72.484 | 152.578 | 1256.422 |
+| Denied Python socket operations | 0 | 0 | 0 |
+| Installed Python distributions | 13 | 36 | 109 |
 
 The harness tests field values within the row containing the matching part
 ID. It normalizes numeric prices, dates and whitespace. Source locators are
@@ -65,7 +75,11 @@ valid text PDF and a small printed-text PNG. They have separate results.
 
 The Markdown and JSON reports include setup time, per-fixture conversion
 time, peak RSS for the gold run and the extension run, Python package
-versions, and SHA-256 hashes of prefetched model files. Engines run serially
+versions, and SHA-256 hashes of prefetched model files. The reference
+Tesseract run also records OCR-specific accuracy separately in
+[spatial-evaluation.json](spatial-evaluation.json): 4/4 OCR records matched,
+0% record-miss and field-error rates, and all four candidates routed to review.
+Engines run serially
 in separate processes and reuse a converter within each run. Timing is
 descriptive for the recorded machine.
 

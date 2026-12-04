@@ -333,7 +333,7 @@ reports/
 
 This is a public repository. **Do not commit real company BOM, cost, schedule, supplier, or other confidential documents/data.** Use synthetic or explicitly sanitized fixtures only.
 
-The planned runtime will also support deterministic/offline execution so confidential-document handling can be separated from external AI-provider access.
+Scanning, profiling, batch analysis, resume, and reports work without an AI provider. Semantic calls are explicit, use the local Ollama adapter by default, and record provider/model identity. See [SECURITY.md](SECURITY.md) before processing confidential inputs.
 
 ## Recommended first implementation order
 
