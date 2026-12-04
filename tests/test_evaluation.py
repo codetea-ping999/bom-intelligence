@@ -66,6 +66,22 @@ def test_regression_changes_metric(run: tuple[Path, list[DocumentResult]]) -> No
     assert metrics["document_success_rate"] != 1.0
 
 
+def test_assessment_outcomes_exclude_documents_outside_gold(
+    run: tuple[Path, list[DocumentResult]],
+) -> None:
+    _, results = run
+    path = "excel/clean_table.xlsx"
+    gold = [document for document in load_gold(GOLD) if document.path == path]
+    metrics = evaluate(results, gold)
+
+    assert metrics["assessment_outcomes"] == {
+        "candidates": len(CLEAN_ROWS),
+        "accept": 0,
+        "review": len(CLEAN_ROWS),
+        "reject": 0,
+    }
+
+
 def test_cli_evaluate_and_report(run: tuple[Path, list[DocumentResult]], tmp_path: Path) -> None:
     out, _ = run
     metrics_path = tmp_path / "metrics.json"

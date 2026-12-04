@@ -161,9 +161,6 @@ def _evaluate(
 ) -> dict[str, object]:
     by_path = {r.path: r for r in results}
     outcome_counts = {status.value: 0 for status in AssessmentStatus}
-    for candidate_document in results:
-        for assessment in candidate_document.assessments:
-            outcome_counts[assessment.status.value] += 1
     docs_ok = strategy_ok = codes_ok = layout_ok = layout_total = 0
     expected_records = predicted_records = matched_records = 0
     field_total = field_ok = prov_total = prov_ok = 0
@@ -175,6 +172,8 @@ def _evaluate(
             details.append({"path": doc.path, "missing": True})
             expected_records += len(doc.records)
             continue
+        for assessment in result.assessments:
+            outcome_counts[assessment.status.value] += 1
         predicted = [record_to_gold(r) for r in result.records]
         predicted_codes = tuple(sorted({d.code.value for d in result.diagnostics}))
         s_ok = result.decision.strategy.value == doc.expected_strategy
