@@ -137,3 +137,48 @@ def test_subtypes_and_units_must_be_grounded_in_source_headers(fixture_dir: Path
             finding.code is FindingCode.INVALID_NORMALIZATION and finding.field == field
             for finding in assessment.findings
         )
+
+    original_cost = record.costs[0]
+    assert original_cost.source is not None
+    source = original_cost.source
+    raw_text = "12 per thousand"
+    updated_source = source.model_copy(update={"original_text": raw_text})
+    evidence = tuple(
+        item.model_copy(update={"source": updated_source}) if item.source == source else item
+        for item in record.metadata.evidence
+    )
+    grounded_record = record.model_copy(
+        update={
+            "costs": (
+                original_cost.model_copy(
+                    update={
+                        "value": None,
+                        "original_text": raw_text,
+                        "unit_basis": "per",
+                        "source": updated_source,
+                    }
+                ),
+            ),
+            "metadata": record.metadata.model_copy(update={"evidence": evidence}),
+        }
+    )
+    updated_values = {key: value for key, value in verified.items() if key != source}
+    updated_values[updated_source] = raw_text
+
+    partial_unit = assess_record(grounded_record, verified_values=updated_values)
+    assert partial_unit.status is AssessmentStatus.REJECT
+    assert any(
+        finding.code is FindingCode.INVALID_NORMALIZATION and finding.field == "unit_basis"
+        for finding in partial_unit.findings
+    )
+
+    complete_unit_record = grounded_record.model_copy(
+        update={
+            "costs": (grounded_record.costs[0].model_copy(update={"unit_basis": "per thousand"}),)
+        }
+    )
+    complete_unit = assess_record(complete_unit_record, verified_values=updated_values)
+    assert not any(
+        finding.code is FindingCode.INVALID_NORMALIZATION and finding.field == "unit_basis"
+        for finding in complete_unit.findings
+    )

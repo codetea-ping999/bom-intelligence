@@ -6,6 +6,8 @@ self-reported confidence is intentionally not an input to this module.
 
 from __future__ import annotations
 
+import re
+import unicodedata
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from enum import StrEnum
@@ -28,7 +30,6 @@ from bom_intelligence.vocabulary import (
     FieldCategory,
     Vocabulary,
     default_vocabulary,
-    normalize_label,
 )
 
 
@@ -283,7 +284,19 @@ def assess_record(
                     block=True,
                 )
             if cost.unit_basis is not None:
-                basis = normalize_label(cost.unit_basis, keep_parenthesized=True)
+                basis = unicodedata.normalize("NFKC", cost.unit_basis).strip()
+                meaningful_tokens = (
+                    token.casefold()
+                    for token in basis.split()
+                    if token.casefold() not in {"per", "by", "in", "of", "at"}
+                )
+                has_unit_token = any(
+                    any(char.isalpha() for char in token) for token in meaningful_tokens
+                )
+                basis_pattern = re.compile(
+                    r"(?<!\w)" + r"\s+".join(re.escape(part) for part in basis.split()) + r"(?!\w)",
+                    re.IGNORECASE,
+                )
                 unit_sources = [verified_values[cost.source]]
                 unit_sources.extend(
                     verified_values[item.source]
@@ -293,9 +306,13 @@ def assess_record(
                     and item.source in verified_values
                     and _same_column(item.source, cost.source)
                 )
-                if not basis or not any(
-                    basis in normalize_label(str(text), keep_parenthesized=True)
-                    for text in unit_sources
+                if (
+                    not basis
+                    or not has_unit_token
+                    or not any(
+                        basis_pattern.search(unicodedata.normalize("NFKC", str(text)))
+                        for text in unit_sources
+                    )
                 ):
                     add(
                         FindingCode.INVALID_NORMALIZATION,
