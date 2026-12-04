@@ -57,6 +57,16 @@ form can contain original evidence and should be used from the same machine.
   under an OS or container memory limit and a wall-clock timeout. The current
   CLI does not supply that process isolation or a per-document wall-clock cutoff.
 
+### Threat cases and operational controls
+
+| Threat | Existing boundary | Additional operating control |
+|---|---|---|
+| A compressed Office package expands to exhaust memory or disk | Archive and entry sizes and counts are checked before parsing. | Run untrusted inputs with OS memory, disk and wall-clock limits; archive metadata checks alone are not a sandbox. |
+| A workbook contains macros, embedded executables or external links | Native readers parse the document as data; they do not execute macros or embedded objects. | Do not open or convert untrusted documents in an interactive Office application without disabling macros and external content. |
+| A file or directory link points outside the intended input tree | Inventory skips symbolic links and readers require regular files. | Keep the input tree on access-controlled storage; avoid concurrent changes while processing. |
+| Source text, paths or error details reveal confidential data | Run artifacts and normal reports are private; the shareable report contains aggregates only. | Review aggregate counts before sharing and delete derived artifacts according to the data owner's policy. |
+| A malicious document exploits a parser or consumes excessive CPU | Archive checks and format-specific limits reduce exposure. | Use an isolated, patched execution environment with no unnecessary network access and a wall-clock limit. |
+
 ## PDF and image input boundaries
 
 - PDF/image inputs have a 64 MiB file limit. PDF inspection allows 24 pages and
