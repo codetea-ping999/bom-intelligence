@@ -115,7 +115,7 @@ its inputs. Git ignores the repository's `reports/` and `runs/` directories.
 
 Use `bom report reports/run --shareable` for aggregate-only sharing. It writes
 `summary.json` and `report.md` to a separate `report-shareable/` directory.
-See [confidential document handling](SECURITY.md) before working with real data.
+See [confidential document handling](SECURITY.md) before working with real data. See also the [representative evaluation procedure](docs/representative-evaluation.md).
 
 ### Analyze converted legacy Office files
 
