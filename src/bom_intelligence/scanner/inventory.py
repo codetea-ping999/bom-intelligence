@@ -18,6 +18,8 @@ from pydantic import BaseModel, ConfigDict
 from bom_intelligence.file_io import NotRegularFileError, sha256_file
 from bom_intelligence.models.document import DocumentType, document_type_for_suffix
 
+DIRECTORY_UNREADABLE = "DIRECTORY_UNREADABLE"
+
 SUPPORTED_TYPES: frozenset[DocumentType] = frozenset(
     {DocumentType.XLSX, DocumentType.XLSM, DocumentType.PPTX, DocumentType.PDF, DocumentType.IMAGE}
 )
@@ -122,7 +124,7 @@ def scan_directory(root: Path, exclude: Path | None = None) -> list[InventoryEnt
                 sha256=None,
                 supported=False,
                 error=ScanError(
-                    code="DIRECTORY_UNREADABLE",
+                    code=DIRECTORY_UNREADABLE,
                     message=f"directory could not be listed; its files are missing: {err}",
                 ),
             )

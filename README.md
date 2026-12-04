@@ -96,7 +96,9 @@ uv run bom resume ./runs/demo --retry-file 'costs/new quote.xlsx'
 Each document outcome is committed to `checkpoints.sqlite3` before the next document
 starts. Resume scans the original input folder again, reuses results for unchanged
 paths and hashes, processes added or changed files, and removes deleted files from
-the exports. The saved policy and aliases apply to every retry. Start a new run
+the exports. An unreadable folder appears as a scan error. Its previous results
+stay out of the exports, but their checkpoints remain available for the next resume.
+The saved policy and aliases apply to every retry. Start a new run
 directory when the tool, relevant dependencies, or configuration change. Custom
 Python adapter registries are supported for new runs. Resume restores the built-in
 adapters from the saved configuration.

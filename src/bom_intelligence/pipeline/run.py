@@ -33,7 +33,12 @@ from bom_intelligence.pipeline.contracts import AdapterRegistry, RouteStrategy, 
 from bom_intelligence.pipeline.document import DocumentResult as DocumentResult
 from bom_intelligence.pipeline.document import _internal_error
 from bom_intelligence.pipeline.document import process_document as process_document
-from bom_intelligence.scanner.inventory import InventoryEntry, scan_directory, write_inventory_jsonl
+from bom_intelligence.scanner.inventory import (
+    DIRECTORY_UNREADABLE,
+    InventoryEntry,
+    scan_directory,
+    write_inventory_jsonl,
+)
 from bom_intelligence.validator import AssessmentStatus, RoutingPolicy
 from bom_intelligence.vocabulary import FieldCategory, Vocabulary, default_vocabulary
 
@@ -294,8 +299,16 @@ def _execute_run(
         )
 
     active_paths = {entry.path for entry in entries}
+    # An unreadable subtree cannot confirm that its previous files were deleted.
+    unreadable_prefixes = tuple(
+        entry.path.removeprefix("./")
+        for entry in entries
+        if entry.error is not None and entry.error.code == DIRECTORY_UNREADABLE
+    )
     stale_paths = [
-        (path,) for (path,) in db.execute("SELECT path FROM document") if path not in active_paths
+        (path,)
+        for (path,) in db.execute("SELECT path FROM document")
+        if path not in active_paths and not path.startswith(unreadable_prefixes)
     ]
     with db:
         db.executemany("DELETE FROM document WHERE path = ?", stale_paths)

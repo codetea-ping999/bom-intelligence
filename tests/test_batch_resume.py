@@ -1,4 +1,5 @@
 import json
+from collections.abc import Iterator
 from pathlib import Path
 from shutil import copyfile
 from typing import Any
@@ -9,6 +10,7 @@ from bom_intelligence.cli import main
 from bom_intelligence.pipeline import analyze_directory, read_results, resume_directory
 from bom_intelligence.pipeline import run as batch
 from bom_intelligence.pipeline.checkpoint import hold_checkpoint_read_lock, open_checkpoints
+from bom_intelligence.scanner import inventory
 from bom_intelligence.validator import RoutingPolicy
 
 
@@ -135,6 +137,45 @@ def test_cli_uses_original_configuration_and_refuses_concurrent_writer(
     with hold_checkpoint_read_lock(output), pytest.raises(ValueError, match="another process"):
         resume_directory(output)
     assert (output / "results.jsonl").read_bytes() == initial
+
+
+def test_resume_keeps_checkpoints_for_temporarily_unreadable_subtree(
+    fixture_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "source"
+    locked = source / "locked"
+    locked.mkdir(parents=True)
+    (source / "locked-other").mkdir()
+    workbook = fixture_dir / "excel/clean_table.xlsx"
+    copyfile(workbook, locked / "retained.xlsx")
+    removed = source / "locked-other/deleted.xlsx"
+    copyfile(workbook, removed)
+    output = tmp_path / "run"
+    analyze_directory(source, output)
+    removed.unlink()
+
+    original_walk = inventory._iter_files
+
+    def temporarily_unreadable(
+        root: Path, errors: list[OSError], exclude: Path | None = None
+    ) -> Iterator[Path]:
+        errors.append(PermissionError(13, "Permission denied", locked))
+        for path in original_walk(root, errors, exclude):
+            if locked not in path.parents:
+                yield path
+
+    with monkeypatch.context() as patch:
+        patch.setattr(inventory, "_iter_files", temporarily_unreadable)
+        assert [result.path for result in resume_directory(output)] == ["locked/"]
+        assert _read_events(output)["locked/"]["outcome"] == "failed"
+    with open_checkpoints(output) as db:
+        assert db.execute("SELECT path FROM document ORDER BY path").fetchall() == [
+            ("locked/",),
+            ("locked/retained.xlsx",),
+        ]
+
+    assert [result.path for result in resume_directory(output)] == ["locked/retained.xlsx"]
+    assert _read_events(output)["locked/retained.xlsx"]["reused"] is True
 
 
 def test_resume_refuses_changed_runtime(
