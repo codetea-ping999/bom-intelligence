@@ -56,6 +56,22 @@ def test_metrics_match_tracked_baseline(run: tuple[Path, list[DocumentResult]]) 
     assert summary == baseline, "extraction behaviour changed; update gold/baseline deliberately"
 
 
+def test_assessment_outcomes_exclude_documents_outside_gold(
+    run: tuple[Path, list[DocumentResult]],
+) -> None:
+    _, results = run
+    path = "excel/clean_table.xlsx"
+    gold = [document for document in load_gold(GOLD) if document.path == path]
+    metrics = evaluate(results, gold)
+
+    assert metrics["assessment_outcomes"] == {
+        "candidates": len(CLEAN_ROWS),
+        "accept": 0,
+        "review": len(CLEAN_ROWS),
+        "reject": 0,
+    }
+
+
 def test_regression_changes_metric(run: tuple[Path, list[DocumentResult]]) -> None:
     _, results = run
     broken = [
@@ -105,22 +121,6 @@ def test_duplicate_part_numbers_reserve_exact_matches(
     )
     metrics = evaluate([result.model_copy(update={"records": (record, other)})], [gold])
     assert metrics["field_exact_match_by_field"]["part_name"] == 0.5
-
-
-def test_assessment_outcomes_exclude_documents_outside_gold(
-    run: tuple[Path, list[DocumentResult]],
-) -> None:
-    _, results = run
-    path = "excel/clean_table.xlsx"
-    gold = [document for document in load_gold(GOLD) if document.path == path]
-    metrics = evaluate(results, gold)
-
-    assert metrics["assessment_outcomes"] == {
-        "candidates": len(CLEAN_ROWS),
-        "accept": 0,
-        "review": len(CLEAN_ROWS),
-        "reject": 0,
-    }
 
 
 def test_cli_evaluate_and_report(run: tuple[Path, list[DocumentResult]], tmp_path: Path) -> None:

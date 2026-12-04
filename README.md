@@ -285,6 +285,8 @@ The terminal report contains aggregate measures and exclusion counts. The
 optional private JSON adds normalized predictions and opaque review IDs.
 The review export contains source text and stays private.
 
+The [document engine benchmark](docs/document-engine-benchmark.md) compares native extraction with MarkItDown and Docling on the same generated fixtures.
+
 ## Development
 
 ```bash
@@ -299,7 +301,13 @@ Field and provenance accuracy include missing gold records and documents in thei
 denominators, so an extraction omission cannot make those scores look perfect.
 Field accuracy also compares fields whose expected value is empty.
 
-The [document engine benchmark](docs/document-engine-benchmark.md) compares native extraction with MarkItDown and Docling on the same generated fixtures.
+In this evaluation, records are paired by part number within each gold document;
+`record_precision` and `record_recall` therefore measure part-number matching, not
+complete record correctness. Compare `field_exact_match` and `provenance_accuracy`
+separately. `false_positive_rate` is the fraction of predicted records without a
+matching gold part number (false positives divided by predictions), not the
+false-positive rate over negative cases. Results outside the selected gold documents
+are not scored. A metric with no applicable denominator is `null`.
 
 ## Initial MVP
 
