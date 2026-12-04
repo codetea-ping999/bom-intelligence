@@ -8,6 +8,7 @@ import pytest
 
 from bom_intelligence.cli import main
 from bom_intelligence.evaluation import evaluate, load_gold
+from bom_intelligence.evaluation.harness import record_to_gold
 from bom_intelligence.pipeline import DocumentResult, analyze_directory
 from bom_intelligence.synthetic import CLEAN_ROWS, FIXTURES
 
@@ -77,6 +78,33 @@ def test_missing_document_counts_against_field_and_provenance_accuracy(
     assert metrics["field_exact_match"] == 0.0
     assert metrics["provenance_accuracy"] == 0.0
     assert metrics["layout_hint_accuracy"] == 0.0
+
+
+def test_wrong_layout_fails_document(run: tuple[Path, list[DocumentResult]]) -> None:
+    _, results = run
+    gold = [doc for doc in load_gold(GOLD) if doc.path == "excel/clean_table.xlsx"]
+    result = next(r for r in results if r.path == gold[0].path)
+    metrics = evaluate([result.model_copy(update={"layout_hint": "wrong"})], gold)
+    assert metrics["layout_hint_accuracy"] == 0.0
+    assert metrics["document_success_rate"] == 0.0
+
+
+def test_duplicate_part_numbers_reserve_exact_matches(
+    run: tuple[Path, list[DocumentResult]],
+) -> None:
+    _, results = run
+    result = next(r for r in results if r.path == "excel/clean_table.xlsx")
+    record = result.records[0]
+    other = record.model_copy(
+        update={"part": record.part.model_copy(update={"part_name": "other"})}
+    )
+    gold_record = record_to_gold(record)
+    gold = next(doc for doc in load_gold(GOLD) if doc.path == result.path)
+    gold = gold.model_copy(
+        update={"records": (gold_record.model_copy(update={"part_name": "missing"}), gold_record)}
+    )
+    metrics = evaluate([result.model_copy(update={"records": (record, other)})], [gold])
+    assert metrics["field_exact_match_by_field"]["part_name"] == 0.5
 
 
 def test_cli_evaluate_and_report(run: tuple[Path, list[DocumentResult]], tmp_path: Path) -> None:
