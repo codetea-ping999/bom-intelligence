@@ -1,0 +1,37 @@
+{
+  "path": "screenshot.png",
+  "expected_strategy": "ocr",
+  "expected_codes": [
+    "IMAGE_ONLY"
+  ],
+  "layout_hint": "image_only",
+  "text_origin": "ocr",
+  "records": [
+    {
+      "part_number": "P-1001",
+      "cost_value": "18.5",
+      "currency": "USD",
+      "cost_type": "unknown",
+      "schedule_date": "2027-03-10",
+      "milestone_type": "sop",
+      "provenance": {
+        "part_number": "p1",
+        "cost": "p1",
+        "schedule": "p1"
+      }
+    },
+    {
+      "part_number": "P-1002",
+      "cost_value": "21.75",
+      "currency": "USD",
+      "cost_type": "unknown",
+      "schedule_date": "2027-04-14",
+      "milestone_type": "sop",
+      "provenance": {
+        "part_number": "p1",
+        "cost": "p1",
+        "schedule": "p1"
+      }
+    }
+  ]
+}

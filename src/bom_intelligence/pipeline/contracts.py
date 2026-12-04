@@ -12,10 +12,11 @@ from typing import Protocol, runtime_checkable
 
 from pydantic import BaseModel, ConfigDict
 
-from bom_intelligence.models.bom import BOMRecord
+from bom_intelligence.models.bom import BOMRecord, ExtractionEvidence
 from bom_intelligence.models.diagnostics import Diagnostic, FailureCode
 from bom_intelligence.models.document import DocumentType
 from bom_intelligence.profiler.common import ProfileBase
+from bom_intelligence.vocabulary import Vocabulary
 
 
 class _Model(BaseModel):
@@ -37,6 +38,8 @@ class ExtractionResult(_Model):
     records: tuple[BOMRecord, ...] = ()
     diagnostics: tuple[Diagnostic, ...] = ()
     notes: tuple[str, ...] = ()
+    positioned_evidence: tuple[ExtractionEvidence, ...] = ()
+    review_required: bool = False
 
     @property
     def succeeded(self) -> bool:
@@ -46,6 +49,7 @@ class ExtractionResult(_Model):
 class RouteStrategy(StrEnum):
     DETERMINISTIC_EXCEL = "deterministic_excel"
     DETERMINISTIC_PPT_TABLE = "deterministic_ppt_table"
+    DETERMINISTIC_PDF_TABLE = "deterministic_pdf_table"
     SEMANTIC_TEXT = "semantic_text"
     SPATIAL_SEMANTIC = "spatial_semantic"
     OCR = "ocr"
@@ -56,6 +60,7 @@ class RouteStrategy(StrEnum):
 ROUTE_BUCKET: dict[RouteStrategy, str] = {
     RouteStrategy.DETERMINISTIC_EXCEL: "deterministic",
     RouteStrategy.DETERMINISTIC_PPT_TABLE: "deterministic",
+    RouteStrategy.DETERMINISTIC_PDF_TABLE: "deterministic",
     RouteStrategy.SEMANTIC_TEXT: "semantic_candidate",
     RouteStrategy.SPATIAL_SEMANTIC: "semantic_candidate",
     RouteStrategy.OCR: "ocr_or_human",
@@ -102,9 +107,11 @@ class AdapterRegistry:
         self,
         profilers: list[DocumentProfiler] | None = None,
         extractors: list[DocumentExtractor] | None = None,
+        vocabulary: Vocabulary | None = None,
     ) -> None:
         self.profilers: list[DocumentProfiler] = list(profilers or [])
         self.extractors: list[DocumentExtractor] = list(extractors or [])
+        self.vocabulary = vocabulary
 
     def register_profiler(self, profiler: DocumentProfiler) -> None:
         self.profilers.append(profiler)

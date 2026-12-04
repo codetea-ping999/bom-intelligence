@@ -45,6 +45,9 @@ class SemanticCase:
     field: FieldCategory | None
     subtype: str | None
     required: frozenset[str]
+    required_evidence: tuple[ExtractionEvidence, ...] = ()
+    provenance_known: bool = True
+    match_subtype: bool = True
 
 
 def load_semantic_cases(suite: Path) -> list[SemanticCase]:
@@ -100,11 +103,11 @@ class _Scores:
     positives: int = 0
     negatives: int = 0
     correct: int = 0
-    predictions: int = 0
     false_positives: int = 0
     abstentions: int = 0
     correct_abstentions: int = 0
     provenance_correct: int = 0
+    provenance_predictions: int = 0
 
     def observe(self, case: SemanticCase, choice: SemanticCandidate | None, failed: bool) -> None:
         self.positives += case.field is not None
@@ -115,11 +118,19 @@ class _Scores:
             self.abstentions += 1
             self.correct_abstentions += case.field is None
             return
-        self.predictions += 1
         self.false_positives += case.field is None
-        self.correct += (choice.field, choice.subtype) == (case.field, case.subtype)
-        citations = {location_label(item.source) for item in choice.evidence}
-        self.provenance_correct += bool(case.required) and case.required.issubset(citations)
+        self.correct += choice.field == case.field and (
+            not case.match_subtype or choice.subtype == case.subtype
+        )
+        if case.provenance_known:
+            self.provenance_predictions += 1
+            if case.required_evidence:
+                self.provenance_correct += all(
+                    item in choice.evidence for item in case.required_evidence
+                )
+            else:
+                citations = {location_label(item.source) for item in choice.evidence}
+                self.provenance_correct += bool(case.required) and case.required.issubset(citations)
 
     def metrics(self) -> dict[str, object]:
         """Use gold positives for accuracy, gold negatives for FPR and abstention recall."""
@@ -128,22 +139,26 @@ class _Scores:
             "false_positive_rate": _metric(self.false_positives, self.negatives),
             "abstention_precision": _metric(self.correct_abstentions, self.abstentions),
             "abstention_recall": _metric(self.correct_abstentions, self.negatives),
-            "provenance_correctness": _metric(self.provenance_correct, self.predictions),
+            "provenance_correctness": _metric(self.provenance_correct, self.provenance_predictions),
         }
 
 
-def _prediction(choice: SemanticCandidate | None) -> dict[str, object] | None:
+def _prediction(
+    choice: SemanticCandidate | None, *, include_locations: bool
+) -> dict[str, object] | None:
     if choice is None:
         return None
-    return {
+    prediction: dict[str, object] = {
         "field": choice.field.value,
         "subtype": choice.subtype,
-        "cited": [location_label(e.source) for e in choice.evidence],
     }
+    if include_locations:
+        prediction["cited"] = [location_label(e.source) for e in choice.evidence]
+    return prediction
 
 
 def evaluate_semantic(
-    cases: Sequence[SemanticCase], extractor: SemanticExtractor
+    cases: Sequence[SemanticCase], extractor: SemanticExtractor, *, include_locations: bool = True
 ) -> dict[str, object]:
     """Compare exact header matching with escalation. Count provider errors independently."""
     baseline, assisted = _Scores(), _Scores()
@@ -163,28 +178,35 @@ def evaluate_semantic(
                 errors += 1
         baseline.observe(case, initial, False)
         assisted.observe(case, selected, error is not None)
-        details.append(
-            {
-                "id": case.request.request_id,
-                "document": case.request.evidence[0].source.filename,
-                "expected_field": case.field,
-                "expected_subtype": case.subtype,
-                "required_citations": sorted(case.required),
-                "deterministic": _prediction(initial),
-                "assisted": _prediction(selected),
-                "provider_error": error,
-            }
-        )
+        detail: dict[str, object] = {
+            "id": case.request.request_id,
+            "expected_field": case.field,
+            "expected_subtype": case.subtype,
+            "deterministic": _prediction(initial, include_locations=include_locations),
+            "assisted": _prediction(selected, include_locations=include_locations),
+            "provider_error": error,
+        }
+        if include_locations:
+            detail.update(
+                document=case.request.evidence[0].source.filename,
+                required_citations=sorted(case.required),
+            )
+        else:
+            detail["subtype_scored"] = case.field is not None and case.match_subtype
+            detail["provenance_scored"] = case.provenance_known
+        details.append(detail)
     return {
         "cases": len(cases),
         "provider": extractor.identity.model_dump(mode="json"),
         "metric_definitions": {
-            "field_mapping_accuracy": "Correct field and subtype selections / gold positive cases",
+            "field_mapping_accuracy": (
+                "Correct field and any required subtype selections / gold positive cases"
+            ),
             "false_positive_rate": "Selections on gold negative cases / gold negative cases",
             "abstention_precision": "Correct abstentions / all explicit abstentions",
             "abstention_recall": "Correct abstentions / gold negative cases",
             "provenance_correctness": (
-                "Selections citing every required gold location / all selections"
+                "Selections citing every required source / selections with provenance scored"
             ),
         },
         "provider_calls": calls,

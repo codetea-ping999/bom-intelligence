@@ -1,0 +1,9 @@
+{
+  "path": "complex-layout.pdf",
+  "expected_strategy": "spatial_semantic",
+  "expected_codes": [
+    "FREEFORM_LAYOUT"
+  ],
+  "layout_hint": "positioned_text",
+  "records": []
+}

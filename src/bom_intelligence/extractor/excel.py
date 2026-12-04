@@ -13,6 +13,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 from bom_intelligence.extractor.rows import ColumnSpec, GridCell, GridRow, build_records
+from bom_intelligence.file_io import open_regular_file
 from bom_intelligence.models.bom import BOMRecord, SourceReference
 from bom_intelligence.models.diagnostics import (
     Diagnostic,
@@ -22,7 +23,7 @@ from bom_intelligence.models.diagnostics import (
     Severity,
     SuggestedStrategy,
 )
-from bom_intelligence.profiler.common import range_bounds
+from bom_intelligence.profiler.common import inspect_office_stream, range_bounds
 from bom_intelligence.profiler.excel import ExcelProfile, HeaderCandidate, SheetProfile
 
 PARSER_VERSION = "excel-table/0.1.0"
@@ -129,10 +130,18 @@ def extract_excel(
     except ExtractionRefused as refused:
         return [], refused.diagnostics, ["refused"]
 
-    with warnings.catch_warnings():
+    with open_regular_file(path) as stream, warnings.catch_warnings():
+        _, problem = inspect_office_stream(stream)
+        if problem is not None:
+            raise ValueError(problem.message)
         warnings.simplefilter("ignore")
-        values_wb = load_workbook(path, read_only=False, data_only=True, keep_vba=False)
-        formula_wb = load_workbook(path, read_only=False, data_only=False, keep_vba=False)
+        values_wb = load_workbook(stream, data_only=True, keep_links=False)
+        try:
+            stream.seek(0)
+            formula_wb = load_workbook(stream, data_only=False, keep_links=False)
+        except Exception:
+            values_wb.close()
+            raise
     records: list[BOMRecord] = []
     diagnostics: list[Diagnostic] = []
     notes: list[str] = []

@@ -11,8 +11,9 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
-from bom_intelligence.models.bom import BOMRecord, SourceReference
+from bom_intelligence.models.bom import BOMRecord, ExtractionMethod, SourceReference, TextOrigin
 from bom_intelligence.pipeline.run import DocumentResult
+from bom_intelligence.validator.assessment import AssessmentStatus
 
 RECORD_FIELDS = (
     "part_name",
@@ -50,6 +51,7 @@ class GoldDocument(_Model):
     expected_codes: tuple[str, ...] = ()
     layout_hint: str | None = None
     records: tuple[GoldRecord, ...] = ()
+    text_origin: TextOrigin | None = None
 
 
 def location_label(source: SourceReference | None) -> str | None:
@@ -124,8 +126,44 @@ def _ratio(num: int, den: int) -> float | None:
 
 
 def evaluate(results: list[DocumentResult], gold: list[GoldDocument]) -> dict[str, object]:
-    """Return machine-readable metrics (deterministic key order)."""
+    """Evaluate the full suite and the explicitly annotated OCR cohort separately."""
+    metrics = _evaluate(results, gold)
+    ocr_gold = [document for document in gold if document.text_origin is TextOrigin.OCR]
+    if ocr_gold:
+        paths = {document.path for document in ocr_gold}
+        ocr_results = []
+        for result in results:
+            if result.path not in paths:
+                continue
+            pairs = [
+                (record, assessment)
+                for record, assessment in zip(result.records, result.assessments, strict=True)
+                if record.metadata.method is ExtractionMethod.OCR
+            ]
+            ocr_results.append(
+                result.model_copy(
+                    update={
+                        "records": tuple(record for record, _ in pairs),
+                        "assessments": tuple(assessment for _, assessment in pairs),
+                    }
+                )
+            )
+        metrics["ocr"] = {
+            key: value
+            for key, value in _evaluate(ocr_results, ocr_gold, error_rates=True).items()
+            if key != "details"
+        }
+    return metrics
+
+
+def _evaluate(
+    results: list[DocumentResult], gold: list[GoldDocument], *, error_rates: bool = False
+) -> dict[str, object]:
     by_path = {r.path: r for r in results}
+    outcome_counts = {status.value: 0 for status in AssessmentStatus}
+    for candidate_document in results:
+        for assessment in candidate_document.assessments:
+            outcome_counts[assessment.status.value] += 1
     docs_ok = strategy_ok = codes_ok = layout_ok = layout_total = 0
     expected_records = predicted_records = matched_records = 0
     field_total = field_ok = prov_total = prov_ok = 0
@@ -192,7 +230,7 @@ def evaluate(results: list[DocumentResult], gold: list[GoldDocument]) -> dict[st
             }
         )
     false_positives = predicted_records - matched_records
-    return {
+    metrics: dict[str, object] = {
         "documents": len(gold),
         "document_success_rate": _ratio(docs_ok, len(gold)),
         "strategy_accuracy": _ratio(strategy_ok, len(gold)),
@@ -209,5 +247,13 @@ def evaluate(results: list[DocumentResult], gold: list[GoldDocument]) -> dict[st
             name: _ratio(ok, total) for name, (ok, total) in per_field.items()
         },
         "provenance_accuracy": _ratio(prov_ok, prov_total),
+        "assessment_outcomes": {
+            "candidates": sum(outcome_counts.values()),
+            **outcome_counts,
+        },
         "details": details,
     }
+    if error_rates:
+        metrics["record_miss_rate"] = _ratio(expected_records - matched_records, expected_records)
+        metrics["field_error_rate"] = _ratio(field_total - field_ok, field_total)
+    return metrics
