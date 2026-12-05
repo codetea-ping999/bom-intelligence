@@ -16,7 +16,9 @@ from bom_intelligence.models.document import DocumentType
 
 class FailureCode(StrEnum):
     UNSUPPORTED_FORMAT = "UNSUPPORTED_FORMAT"
+    LEGACY_CONVERSION_UNVERIFIED = "LEGACY_CONVERSION_UNVERIFIED"
     UNREADABLE_FILE = "UNREADABLE_FILE"
+    RESOURCE_LIMIT = "RESOURCE_LIMIT"
     PASSWORD_PROTECTED = "PASSWORD_PROTECTED"
     HEADER_NOT_FOUND = "HEADER_NOT_FOUND"
     HEADER_VARIATION = "HEADER_VARIATION"
@@ -30,6 +32,9 @@ class FailureCode(StrEnum):
     FREEFORM_LAYOUT = "FREEFORM_LAYOUT"
     HIDDEN_CONTENT = "HIDDEN_CONTENT"
     IMAGE_ONLY = "IMAGE_ONLY"
+    MIXED_TEXT_IMAGE = "MIXED_TEXT_IMAGE"
+    OCR_UNAVAILABLE = "OCR_UNAVAILABLE"
+    OCR_UNCERTAIN = "OCR_UNCERTAIN"
     EMBEDDED_OBJECT = "EMBEDDED_OBJECT"
     FORMULA_DEPENDENCY = "FORMULA_DEPENDENCY"
     EXTERNAL_LINK_DEPENDENCY = "EXTERNAL_LINK_DEPENDENCY"
@@ -66,9 +71,17 @@ FAILURE_CODE_INFO: dict[FailureCode, tuple[FailureGroup, str]] = {
         FailureGroup.ACCESS,
         "No adapter exists for this file format yet.",
     ),
+    FailureCode.LEGACY_CONVERSION_UNVERIFIED: (
+        FailureGroup.ACCESS,
+        "A declared legacy conversion has missing, changed, or invalid inputs.",
+    ),
     FailureCode.UNREADABLE_FILE: (
         FailureGroup.ACCESS,
         "The file could not be opened or parsed (corrupt, truncated, or wrong format).",
+    ),
+    FailureCode.RESOURCE_LIMIT: (
+        FailureGroup.ACCESS,
+        "The document exceeds the Office archive resource limits.",
     ),
     FailureCode.PASSWORD_PROTECTED: (
         FailureGroup.ACCESS,
@@ -121,6 +134,12 @@ FAILURE_CODE_INFO: dict[FailureCode, tuple[FailureGroup, str]] = {
     FailureCode.IMAGE_ONLY: (
         FailureGroup.STRUCTURAL,
         "Content appears to be images only; text is not machine-readable without OCR.",
+    ),
+    FailureCode.MIXED_TEXT_IMAGE: (FailureGroup.STRUCTURAL, "Native and image-only pages coexist."),
+    FailureCode.OCR_UNAVAILABLE: (FailureGroup.ACCESS, "The local OCR engine did not finish."),
+    FailureCode.OCR_UNCERTAIN: (
+        FailureGroup.STRUCTURAL,
+        "OCR did not establish a reliable BOM table.",
     ),
     FailureCode.EMBEDDED_OBJECT: (
         FailureGroup.STRUCTURAL,

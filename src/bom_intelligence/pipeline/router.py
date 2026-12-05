@@ -15,6 +15,7 @@ from bom_intelligence.profiler.common import ProfileBase
 _DETERMINISTIC_BY_KIND: dict[str, RouteStrategy] = {
     "excel": RouteStrategy.DETERMINISTIC_EXCEL,
     "powerpoint": RouteStrategy.DETERMINISTIC_PPT_TABLE,
+    "pdf": RouteStrategy.DETERMINISTIC_PDF_TABLE,
 }
 _SPATIAL_CODES = frozenset({FailureCode.FREEFORM_LAYOUT})
 
@@ -79,7 +80,7 @@ def route(
     suggested = {d.suggested_strategy for d in blockers}
     blocker_codes = {d.code for d in blockers}
     if SuggestedStrategy.OCR in suggested:
-        strategy, why = RouteStrategy.OCR, "Content is image-only."
+        strategy, why = RouteStrategy.OCR, "At least one page requires image text recognition."
     elif SuggestedStrategy.HUMAN_REVIEW in suggested:
         strategy, why = RouteStrategy.HUMAN_REVIEW, "Unclassified or opaque content."
     elif blocker_codes & _SPATIAL_CODES:

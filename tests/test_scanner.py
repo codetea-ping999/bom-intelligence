@@ -31,7 +31,8 @@ def test_recursive_scan_and_types(tmp_path: Path) -> None:
     assert by_path["a/b/deck.PPTX"].document_type is DocumentType.PPTX
     assert by_path["a/notes.txt"].document_type is DocumentType.OTHER
     assert not by_path["a/notes.txt"].supported
-    assert not by_path["a/b/scan.pdf"].supported
+    assert by_path["a/b/scan.pdf"].document_type is DocumentType.PDF
+    assert by_path["a/b/scan.pdf"].supported
     assert by_path["top.xlsx"].supported
     assert by_path["top.xlsx"].sha256 is not None
     assert by_path["top.xlsx"].size_bytes == len(b"same-bytes")
@@ -51,7 +52,7 @@ def test_unreadable_file_recorded(tmp_path: Path) -> None:
     if hasattr(os, "geteuid") and os.geteuid() == 0:
         target = tmp_path / "broken.xlsx"
         target.symlink_to(tmp_path / "missing.xlsx")
-        expected = "NOT_FOUND"
+        expected = "NON_REGULAR_INPUT"
     else:
         target = tmp_path / "locked.xlsx"
         target.write_bytes(b"x")

@@ -1,0 +1,2232 @@
+{
+  "format_version": 1,
+  "base_revision": "bbc42c051ae82b4b63af247ae1af568c41613c7a",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "gold_documents": 19,
+  "engines": {
+    "native": {
+      "setup_ms": 234.184,
+      "gold_peak_rss_mib": 68.531,
+      "peak_rss_mib": 72.484,
+      "packages": [
+        "annotated-types==0.8.0",
+        "bom-intelligence==0.1.0",
+        "et_xmlfile==2.0.0",
+        "lxml==6.1.3",
+        "openpyxl==3.1.5",
+        "pillow==13.0.0",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "pypdfium2==5.15.2",
+        "python-pptx==1.0.2",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "xlsxwriter==3.3.1"
+      ],
+      "network_attempts": 0,
+      "python": "3.12.12",
+      "milliseconds_total": 101.91,
+      "fixture_median_ms": 4.49,
+      "gold_part_ids": [
+        18,
+        18
+      ],
+      "extra_part_ids": [
+        2,
+        11
+      ],
+      "rows_with_part": [
+        18,
+        18
+      ],
+      "complete_gold_rows": [
+        18,
+        18
+      ],
+      "fields_in_same_row": [
+        66,
+        66
+      ],
+      "exact_provenance": [
+        48,
+        48
+      ],
+      "coordinate_provenance": [
+        48,
+        48
+      ],
+      "structural_probes": [
+        4,
+        4
+      ],
+      "spatial_anchors": [
+        2,
+        2
+      ],
+      "hidden_sheet_price_emitted": false,
+      "extension_probes": {
+        "extension/readable.pdf": {
+          "expected": "SYN-7701",
+          "found": true,
+          "status": "spatial_semantic",
+          "error_type": null,
+          "text_origins": [
+            "pdf_text"
+          ],
+          "ocr_engine": "tesseract 5.5.5"
+        },
+        "extension/text.png": {
+          "expected": "SYN-7702",
+          "found": true,
+          "status": "human_review",
+          "error_type": null,
+          "text_origins": [
+            "ocr"
+          ],
+          "ocr_engine": "tesseract 5.5.5"
+        }
+      },
+      "documents": [
+        {
+          "path": "excel/alias_variation.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "deterministic_excel",
+          "error_type": null,
+          "ms": 11.707,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            }
+          ]
+        },
+        {
+          "path": "excel/clean_table.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "deterministic_excel",
+          "error_type": null,
+          "ms": 8.638,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            }
+          ]
+        },
+        {
+          "path": "excel/corrupt.xlsx",
+          "fixture_strategy": "unsupported",
+          "status": "unsupported",
+          "error_type": null,
+          "ms": 0.191,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/formula_values.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "deterministic_excel",
+          "error_type": null,
+          "ms": 9.679,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 2,
+              "row_fields_found": 2,
+              "locations_expected": 1,
+              "exact_locations": 1,
+              "position_matches": 1
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 2,
+              "row_fields_found": 2,
+              "locations_expected": 1,
+              "exact_locations": 1,
+              "position_matches": 1
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 2,
+              "row_fields_found": 2,
+              "locations_expected": 1,
+              "exact_locations": 1,
+              "position_matches": 1
+            }
+          ]
+        },
+        {
+          "path": "excel/hidden_content.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "deterministic_excel",
+          "error_type": null,
+          "ms": 10.407,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            }
+          ]
+        },
+        {
+          "path": "excel/legacy.xls",
+          "fixture_strategy": "unsupported",
+          "status": "unsupported",
+          "error_type": null,
+          "ms": 0.06,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/merged_header.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "semantic_text",
+          "error_type": null,
+          "ms": 4.068,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [
+            "SYN-1001",
+            "SYN-1002",
+            "SYN-1003"
+          ],
+          "structural_probes": {
+            "merged_cells": {
+              "expected": 3,
+              "observed": 3
+            }
+          },
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/multiple_cost_fields.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "semantic_text",
+          "error_type": null,
+          "ms": 3.574,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/multiple_schedule_fields.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "semantic_text",
+          "error_type": null,
+          "ms": 3.833,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/multiple_tables.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "semantic_text",
+          "error_type": null,
+          "ms": 3.934,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [
+            "SYN-1001",
+            "SYN-1002",
+            "SYN-1003",
+            "SYN-9001",
+            "SYN-9002"
+          ],
+          "structural_probes": {
+            "table_count": {
+              "expected": 2,
+              "observed": 2
+            }
+          },
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/no_header.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "semantic_text",
+          "error_type": null,
+          "ms": 2.953,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [
+            "SYN-4001"
+          ],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/password_protected.xlsx",
+          "fixture_strategy": "human_review",
+          "status": "human_review",
+          "error_type": null,
+          "ms": 0.151,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/shifted_header.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "deterministic_excel",
+          "error_type": null,
+          "ms": 8.697,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            }
+          ]
+        },
+        {
+          "path": "other/scan.pdf",
+          "fixture_strategy": "ocr",
+          "status": "ocr",
+          "error_type": null,
+          "ms": 0.391,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/embedded_object.pptx",
+          "fixture_strategy": "human_review",
+          "status": "human_review",
+          "error_type": null,
+          "ms": 6.188,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/freeform_text.pptx",
+          "fixture_strategy": "spatial_semantic",
+          "status": "spatial_semantic",
+          "error_type": null,
+          "ms": 6.327,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [
+            "SYN-3001"
+          ],
+          "extra_ids_expected": [
+            "SYN-3001"
+          ],
+          "structural_probes": {},
+          "spatial_anchor_located": true,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/grouped_shapes.pptx",
+          "fixture_strategy": "spatial_semantic",
+          "status": "spatial_semantic",
+          "error_type": null,
+          "ms": 5.488,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [
+            "SYN-5001"
+          ],
+          "extra_ids_expected": [
+            "SYN-5001"
+          ],
+          "structural_probes": {},
+          "spatial_anchor_located": true,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/image_heavy.pptx",
+          "fixture_strategy": "ocr",
+          "status": "ocr",
+          "error_type": null,
+          "ms": 4.488,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {
+            "pictures": {
+              "expected": 1,
+              "observed": 1
+            }
+          },
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/native_table.pptx",
+          "fixture_strategy": "deterministic_ppt_table",
+          "status": "deterministic_ppt_table",
+          "error_type": null,
+          "ms": 11.131,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {
+            "table_count": {
+              "expected": 1,
+              "observed": 1
+            }
+          },
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 3,
+              "position_matches": 3
+            }
+          ]
+        }
+      ],
+      "native_bom_evaluation": {
+        "documents": 19,
+        "document_success_rate": 1.0,
+        "strategy_accuracy": 1.0,
+        "failure_class_accuracy": 1.0,
+        "layout_hint_accuracy": 1.0,
+        "records_expected": 18,
+        "records_predicted": 18,
+        "records_matched": 18,
+        "record_precision": 1.0,
+        "record_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "field_exact_match": 1.0,
+        "field_exact_match_by_field": {
+          "part_name": 1.0,
+          "supplier": 1.0,
+          "cost_value": 1.0,
+          "currency": 1.0,
+          "cost_type": 1.0,
+          "schedule_date": 1.0,
+          "schedule_range": 1.0,
+          "milestone_type": 1.0
+        },
+        "provenance_accuracy": 1.0,
+        "assessment_outcomes": {
+          "candidates": 18,
+          "accept": 3,
+          "review": 15,
+          "reject": 0
+        },
+        "details": [
+          {
+            "path": "excel/alias_variation.xlsx",
+            "success": true,
+            "strategy": "deterministic_excel",
+            "expected_strategy": "deterministic_excel",
+            "codes": [],
+            "expected_codes": [],
+            "records": 3,
+            "expected_records": 3
+          },
+          {
+            "path": "excel/clean_table.xlsx",
+            "success": true,
+            "strategy": "deterministic_excel",
+            "expected_strategy": "deterministic_excel",
+            "codes": [],
+            "expected_codes": [],
+            "records": 3,
+            "expected_records": 3
+          },
+          {
+            "path": "excel/corrupt.xlsx",
+            "success": true,
+            "strategy": "unsupported",
+            "expected_strategy": "unsupported",
+            "codes": [
+              "UNREADABLE_FILE"
+            ],
+            "expected_codes": [
+              "UNREADABLE_FILE"
+            ],
+            "records": 0,
+            "expected_records": 0
+          },
+          {
+            "path": "excel/formula_values.xlsx",
+            "success": true,
+            "strategy": "deterministic_excel",
+            "expected_strategy": "deterministic_excel",
+            "codes": [
+              "FORMULA_DEPENDENCY"
+            ],
+            "expected_codes": [
+              "FORMULA_DEPENDENCY"
+            ],
+            "records": 3,
+            "expected_records": 3
+          },
+          {
+            "path": "excel/hidden_content.xlsx",
+            "success": true,
+            "strategy": "deterministic_excel",
+            "expected_strategy": "deterministic_excel",
+            "codes": [
+              "HIDDEN_CONTENT"
+            ],
+            "expected_codes": [
+              "HIDDEN_CONTENT"
+            ],
+            "records": 3,
+            "expected_records": 3
+          },
+          {
+            "path": "excel/legacy.xls",
+            "success": true,
+            "strategy": "unsupported",
+            "expected_strategy": "unsupported",
+            "codes": [
+              "UNSUPPORTED_FORMAT"
+            ],
+            "expected_codes": [
+              "UNSUPPORTED_FORMAT"
+            ],
+            "records": 0,
+            "expected_records": 0
+          },
+          {
+            "path": "excel/merged_header.xlsx",
+            "success": true,
+            "strategy": "semantic_text",
+            "expected_strategy": "semantic_text",
+            "codes": [
+              "MERGED_LAYOUT"
+            ],
+            "expected_codes": [
+              "MERGED_LAYOUT"
+            ],
+            "records": 0,
+            "expected_records": 0
+          },
+          {
+            "path": "excel/multiple_cost_fields.xlsx",
+            "success": true,
+            "strategy": "semantic_text",
+            "expected_strategy": "semantic_text",
+            "codes": [
+              "MULTIPLE_COST_FIELDS"
+            ],
+            "expected_codes": [
+              "MULTIPLE_COST_FIELDS"
+            ],
+            "records": 0,
+            "expected_records": 0
+          },
+          {
+            "path": "excel/multiple_schedule_fields.xlsx",
+            "success": true,
+            "strategy": "semantic_text",
+            "expected_strategy": "semantic_text",
+            "codes": [
+              "MULTIPLE_SCHEDULE_FIELDS"
+            ],
+            "expected_codes": [
+              "MULTIPLE_SCHEDULE_FIELDS"
+            ],
+            "records": 0,
+            "expected_records": 0
+          },
+          {
+            "path": "excel/multiple_tables.xlsx",
+            "success": true,
+            "strategy": "semantic_text",
+            "expected_strategy": "semantic_text",
+            "codes": [
+              "MULTIPLE_TABLES",
+              "SHIFTED_LAYOUT"
+            ],
+            "expected_codes": [
+              "MULTIPLE_TABLES",
+              "SHIFTED_LAYOUT"
+            ],
+            "records": 0,
+            "expected_records": 0
+          },
+          {
+            "path": "excel/no_header.xlsx",
+            "success": true,
+            "strategy": "semantic_text",
+            "expected_strategy": "semantic_text",
+            "codes": [
+              "HEADER_NOT_FOUND"
+            ],
+            "expected_codes": [
+              "HEADER_NOT_FOUND"
+            ],
+            "records": 0,
+            "expected_records": 0
+          },
+          {
+            "path": "excel/password_protected.xlsx",
+            "success": true,
+            "strategy": "human_review",
+            "expected_strategy": "human_review",
+            "codes": [
+              "PASSWORD_PROTECTED"
+            ],
+            "expected_codes": [
+              "PASSWORD_PROTECTED"
+            ],
+            "records": 0,
+            "expected_records": 0
+          },
+          {
+            "path": "excel/shifted_header.xlsx",
+            "success": true,
+            "strategy": "deterministic_excel",
+            "expected_strategy": "deterministic_excel",
+            "codes": [
+              "SHIFTED_LAYOUT"
+            ],
+            "expected_codes": [
+              "SHIFTED_LAYOUT"
+            ],
+            "records": 3,
+            "expected_records": 3
+          },
+          {
+            "path": "other/scan.pdf",
+            "success": true,
+            "strategy": "ocr",
+            "expected_strategy": "ocr",
+            "codes": [
+              "IMAGE_ONLY"
+            ],
+            "expected_codes": [
+              "IMAGE_ONLY"
+            ],
+            "records": 0,
+            "expected_records": 0
+          },
+          {
+            "path": "powerpoint/embedded_object.pptx",
+            "success": true,
+            "strategy": "human_review",
+            "expected_strategy": "human_review",
+            "codes": [
+              "EMBEDDED_OBJECT",
+              "UNKNOWN"
+            ],
+            "expected_codes": [
+              "EMBEDDED_OBJECT",
+              "UNKNOWN"
+            ],
+            "records": 0,
+            "expected_records": 0
+          },
+          {
+            "path": "powerpoint/freeform_text.pptx",
+            "success": true,
+            "strategy": "spatial_semantic",
+            "expected_strategy": "spatial_semantic",
+            "codes": [
+              "FREEFORM_LAYOUT"
+            ],
+            "expected_codes": [
+              "FREEFORM_LAYOUT"
+            ],
+            "records": 0,
+            "expected_records": 0
+          },
+          {
+            "path": "powerpoint/grouped_shapes.pptx",
+            "success": true,
+            "strategy": "spatial_semantic",
+            "expected_strategy": "spatial_semantic",
+            "codes": [
+              "FREEFORM_LAYOUT"
+            ],
+            "expected_codes": [
+              "FREEFORM_LAYOUT"
+            ],
+            "records": 0,
+            "expected_records": 0
+          },
+          {
+            "path": "powerpoint/image_heavy.pptx",
+            "success": true,
+            "strategy": "ocr",
+            "expected_strategy": "ocr",
+            "codes": [
+              "IMAGE_ONLY"
+            ],
+            "expected_codes": [
+              "IMAGE_ONLY"
+            ],
+            "records": 0,
+            "expected_records": 0
+          },
+          {
+            "path": "powerpoint/native_table.pptx",
+            "success": true,
+            "strategy": "deterministic_ppt_table",
+            "expected_strategy": "deterministic_ppt_table",
+            "codes": [],
+            "expected_codes": [],
+            "records": 3,
+            "expected_records": 3
+          }
+        ]
+      }
+    },
+    "markitdown": {
+      "setup_ms": 441.507,
+      "gold_peak_rss_mib": 152.141,
+      "peak_rss_mib": 152.578,
+      "packages": [
+        "beautifulsoup4==4.15.0",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cryptography==50.0.2",
+        "defusedxml==0.7.1",
+        "et_xmlfile==2.0.0",
+        "flatbuffers==25.12.19",
+        "idna==3.20",
+        "lxml==6.2.1",
+        "magika==1.0.3",
+        "markdown-it-py==4.3.0",
+        "markdownify==1.2.4",
+        "markitdown==0.1.9",
+        "mdurl==0.1.2",
+        "numpy==2.5.5",
+        "onnxruntime==1.32.0",
+        "openpyxl==3.1.5",
+        "packaging==26.4",
+        "pandas==3.1.2",
+        "pdfminer.six==20260107",
+        "pdfplumber==0.11.11",
+        "pillow==13.0.0",
+        "protobuf==7.36.2",
+        "pycparser==3.12",
+        "pypdfium2==5.15.2",
+        "python-dateutil==4.0.0",
+        "python-pptx==1.0.2",
+        "requests==2.34.2",
+        "soupsieve==4.1.3",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.0",
+        "xlrd==2.0.2",
+        "xlsxwriter==3.3.5"
+      ],
+      "network_attempts": 0,
+      "python": "3.12.12",
+      "milliseconds_total": 173.61,
+      "fixture_median_ms": 7.65,
+      "gold_part_ids": [
+        18,
+        18
+      ],
+      "extra_part_ids": [
+        11,
+        11
+      ],
+      "rows_with_part": [
+        18,
+        18
+      ],
+      "complete_gold_rows": [
+        18,
+        18
+      ],
+      "fields_in_same_row": [
+        66,
+        66
+      ],
+      "exact_provenance": [
+        0,
+        48
+      ],
+      "coordinate_provenance": [
+        0,
+        48
+      ],
+      "structural_probes": [
+        1,
+        4
+      ],
+      "spatial_anchors": [
+        0,
+        2
+      ],
+      "hidden_sheet_price_emitted": true,
+      "extension_probes": {
+        "extension/readable.pdf": {
+          "expected": "SYN-7701",
+          "found": true,
+          "status": "success",
+          "error_type": null,
+          "text_origins": [],
+          "ocr_engine": null
+        },
+        "extension/text.png": {
+          "expected": "SYN-7702",
+          "found": false,
+          "status": "success",
+          "error_type": null,
+          "text_origins": [],
+          "ocr_engine": null
+        }
+      },
+      "documents": [
+        {
+          "path": "excel/alias_variation.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "success",
+          "error_type": null,
+          "ms": 9.93,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            }
+          ]
+        },
+        {
+          "path": "excel/clean_table.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "success",
+          "error_type": null,
+          "ms": 7.914,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            }
+          ]
+        },
+        {
+          "path": "excel/corrupt.xlsx",
+          "fixture_strategy": "unsupported",
+          "status": "success",
+          "error_type": null,
+          "ms": 25.675,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/formula_values.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "success",
+          "error_type": null,
+          "ms": 7.987,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 2,
+              "row_fields_found": 2,
+              "locations_expected": 1,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 2,
+              "row_fields_found": 2,
+              "locations_expected": 1,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 2,
+              "row_fields_found": 2,
+              "locations_expected": 1,
+              "exact_locations": 0,
+              "position_matches": 0
+            }
+          ]
+        },
+        {
+          "path": "excel/hidden_content.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "success",
+          "error_type": null,
+          "ms": 8.567,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": true,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            }
+          ]
+        },
+        {
+          "path": "excel/legacy.xls",
+          "fixture_strategy": "unsupported",
+          "status": "error",
+          "error_type": "FileConversionException",
+          "ms": 4.02,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/merged_header.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "success",
+          "error_type": null,
+          "ms": 7.526,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [
+            "SYN-1001",
+            "SYN-1002",
+            "SYN-1003"
+          ],
+          "extra_ids_expected": [
+            "SYN-1001",
+            "SYN-1002",
+            "SYN-1003"
+          ],
+          "structural_probes": {
+            "merged_cells": {
+              "expected": 3,
+              "observed": 0
+            }
+          },
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/multiple_cost_fields.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "success",
+          "error_type": null,
+          "ms": 7.273,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/multiple_schedule_fields.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "success",
+          "error_type": null,
+          "ms": 7.651,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/multiple_tables.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "success",
+          "error_type": null,
+          "ms": 7.99,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [
+            "SYN-1001",
+            "SYN-1002",
+            "SYN-1003",
+            "SYN-9001",
+            "SYN-9002"
+          ],
+          "extra_ids_expected": [
+            "SYN-1001",
+            "SYN-1002",
+            "SYN-1003",
+            "SYN-9001",
+            "SYN-9002"
+          ],
+          "structural_probes": {
+            "table_count": {
+              "expected": 2,
+              "observed": 1
+            }
+          },
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/no_header.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "success",
+          "error_type": null,
+          "ms": 6.625,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [
+            "SYN-4001"
+          ],
+          "extra_ids_expected": [
+            "SYN-4001"
+          ],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/password_protected.xlsx",
+          "fixture_strategy": "human_review",
+          "status": "error",
+          "error_type": "FileConversionException",
+          "ms": 3.992,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/shifted_header.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "success",
+          "error_type": null,
+          "ms": 8.78,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            }
+          ]
+        },
+        {
+          "path": "other/scan.pdf",
+          "fixture_strategy": "ocr",
+          "status": "success",
+          "error_type": null,
+          "ms": 5.196,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/embedded_object.pptx",
+          "fixture_strategy": "human_review",
+          "status": "success",
+          "error_type": null,
+          "ms": 7.727,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/freeform_text.pptx",
+          "fixture_strategy": "spatial_semantic",
+          "status": "success",
+          "error_type": null,
+          "ms": 7.174,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [
+            "SYN-3001"
+          ],
+          "extra_ids_expected": [
+            "SYN-3001"
+          ],
+          "structural_probes": {},
+          "spatial_anchor_located": false,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/grouped_shapes.pptx",
+          "fixture_strategy": "spatial_semantic",
+          "status": "success",
+          "error_type": null,
+          "ms": 7.314,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [
+            "SYN-5001"
+          ],
+          "extra_ids_expected": [
+            "SYN-5001"
+          ],
+          "structural_probes": {},
+          "spatial_anchor_located": false,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/image_heavy.pptx",
+          "fixture_strategy": "ocr",
+          "status": "success",
+          "error_type": null,
+          "ms": 24.811,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {
+            "pictures": {
+              "expected": 1,
+              "observed": null
+            }
+          },
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/native_table.pptx",
+          "fixture_strategy": "deterministic_ppt_table",
+          "status": "success",
+          "error_type": null,
+          "ms": 7.457,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {
+            "table_count": {
+              "expected": 1,
+              "observed": 1
+            }
+          },
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            }
+          ]
+        }
+      ]
+    },
+    "docling": {
+      "setup_ms": 1684.363,
+      "gold_peak_rss_mib": 705.391,
+      "peak_rss_mib": 1256.422,
+      "packages": [
+        "accelerate==1.16.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "attrs==26.1.0",
+        "beautifulsoup4==4.15.0",
+        "certifi==2026.11.20",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "colorlog==6.12.0",
+        "defusedxml==0.7.1",
+        "dill==0.4.1",
+        "doclang==0.10.1",
+        "docling-core==2.109.0",
+        "docling-ibm-models==4.0.5",
+        "docling-parse==7.28.0",
+        "docling-slim==2.155.0",
+        "docling==2.155.0",
+        "et_xmlfile==2.0.0",
+        "Faker==40.63.0",
+        "filelock==4.3.2",
+        "filetype==1.2.0",
+        "flatbuffers==25.12.19",
+        "fsspec==2026.9.0",
+        "h11==0.16.0",
+        "hf-xet==1.8.0",
+        "httpcore2==2.17.0",
+        "httpcore==1.0.9",
+        "httpx2==2.17.0",
+        "httpx==0.29.0",
+        "huggingface_hub==2.5.0",
+        "idna==3.20",
+        "Jinja2==3.1.6",
+        "jsonref==1.1.0",
+        "jsonschema-specifications==2025.9.1",
+        "jsonschema==4.26.0",
+        "langcodes==3.5.1",
+        "latex2mathml==3.81.1",
+        "lxml==6.2.1",
+        "mail-parser==4.12.0",
+        "markdown-it-py==4.3.0",
+        "marko==2.2.5",
+        "MarkupSafe==3.0.4",
+        "mdurl==0.1.2",
+        "mpire==2.10.2",
+        "mpmath==1.3.0",
+        "multiprocess==0.70.19",
+        "networkx==3.7",
+        "numpy==2.5.5",
+        "olefile==0.47",
+        "omegaconf==2.4.0",
+        "onnxruntime==1.32.0",
+        "opencv-python-headless==5.1.0.95",
+        "openpyxl==3.1.5",
+        "packaging==26.4",
+        "pandas==3.1.2",
+        "pillow==13.0.0",
+        "pluggy==1.7.0",
+        "polyfactory==3.5.0",
+        "protobuf==7.36.2",
+        "psutil==7.2.2",
+        "pyclipper==1.4.0",
+        "pydantic-settings==2.16.3",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "Pygments==2.21.0",
+        "pylatexenc==2.11",
+        "pypdfium2==5.15.2",
+        "python-dateutil==4.0.0",
+        "python-docx==1.2.0",
+        "python-dotenv==1.2.4",
+        "python-oxmsg==0.0.2",
+        "python-pptx==1.0.2",
+        "PyYAML==6.0.4",
+        "rapidocr==3.10.0",
+        "referencing==0.37.0",
+        "regex==2026.11.30",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "rpds-py==2026.9.1",
+        "rtree==1.4.1",
+        "safetensors==0.8.0",
+        "scipy==1.18.1",
+        "semchunk==3.2.5",
+        "setuptools==84.2.1",
+        "shapely==2.2.0",
+        "shellingham==1.5.4",
+        "six==1.17.0",
+        "soupsieve==4.1.3",
+        "sympy==1.14.0",
+        "tabulate==0.10.0",
+        "tokenizers==0.23.3",
+        "torch==2.15.0",
+        "torchvision==0.29.2",
+        "tqdm==4.70.1",
+        "transformers==5.24.1",
+        "tree-sitter-c==0.24.2",
+        "tree-sitter-javascript==0.25.0",
+        "tree-sitter-python==0.25.0",
+        "tree-sitter-typescript==0.23.2",
+        "tree-sitter==0.26.1",
+        "truststore==0.10.5",
+        "typer==0.27.3",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.0",
+        "websockets==17.4",
+        "xlsxwriter==3.3.5"
+      ],
+      "network_attempts": 0,
+      "python": "3.12.12",
+      "milliseconds_total": 2740.33,
+      "fixture_median_ms": 2.47,
+      "gold_part_ids": [
+        18,
+        18
+      ],
+      "extra_part_ids": [
+        11,
+        11
+      ],
+      "rows_with_part": [
+        18,
+        18
+      ],
+      "complete_gold_rows": [
+        18,
+        18
+      ],
+      "fields_in_same_row": [
+        66,
+        66
+      ],
+      "exact_provenance": [
+        0,
+        48
+      ],
+      "coordinate_provenance": [
+        39,
+        48
+      ],
+      "structural_probes": [
+        4,
+        4
+      ],
+      "spatial_anchors": [
+        2,
+        2
+      ],
+      "hidden_sheet_price_emitted": true,
+      "extension_probes": {
+        "extension/readable.pdf": {
+          "expected": "SYN-7701",
+          "found": true,
+          "status": "success",
+          "error_type": null,
+          "text_origins": [],
+          "ocr_engine": null
+        },
+        "extension/text.png": {
+          "expected": "SYN-7702",
+          "found": true,
+          "status": "success",
+          "error_type": null,
+          "text_origins": [],
+          "ocr_engine": null
+        }
+      },
+      "documents": [
+        {
+          "path": "excel/alias_variation.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "success",
+          "error_type": null,
+          "ms": 9.708,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 3
+            }
+          ]
+        },
+        {
+          "path": "excel/clean_table.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "success",
+          "error_type": null,
+          "ms": 2.455,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 3
+            }
+          ]
+        },
+        {
+          "path": "excel/corrupt.xlsx",
+          "fixture_strategy": "unsupported",
+          "status": "failure",
+          "error_type": null,
+          "ms": 0.4,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/formula_values.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "success",
+          "error_type": null,
+          "ms": 2.472,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 2,
+              "row_fields_found": 2,
+              "locations_expected": 1,
+              "exact_locations": 0,
+              "position_matches": 1
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 2,
+              "row_fields_found": 2,
+              "locations_expected": 1,
+              "exact_locations": 0,
+              "position_matches": 1
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 2,
+              "row_fields_found": 2,
+              "locations_expected": 1,
+              "exact_locations": 0,
+              "position_matches": 1
+            }
+          ]
+        },
+        {
+          "path": "excel/hidden_content.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "success",
+          "error_type": null,
+          "ms": 2.808,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": true,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 3
+            }
+          ]
+        },
+        {
+          "path": "excel/legacy.xls",
+          "fixture_strategy": "unsupported",
+          "status": "skipped",
+          "error_type": null,
+          "ms": 0.334,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/merged_header.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "success",
+          "error_type": null,
+          "ms": 2.474,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [
+            "SYN-1001",
+            "SYN-1002",
+            "SYN-1003"
+          ],
+          "extra_ids_expected": [
+            "SYN-1001",
+            "SYN-1002",
+            "SYN-1003"
+          ],
+          "structural_probes": {
+            "merged_cells": {
+              "expected": 3,
+              "observed": 3
+            }
+          },
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/multiple_cost_fields.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "success",
+          "error_type": null,
+          "ms": 2.225,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/multiple_schedule_fields.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "success",
+          "error_type": null,
+          "ms": 2.238,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/multiple_tables.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "success",
+          "error_type": null,
+          "ms": 2.292,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [
+            "SYN-1001",
+            "SYN-1002",
+            "SYN-1003",
+            "SYN-9001",
+            "SYN-9002"
+          ],
+          "extra_ids_expected": [
+            "SYN-1001",
+            "SYN-1002",
+            "SYN-1003",
+            "SYN-9001",
+            "SYN-9002"
+          ],
+          "structural_probes": {
+            "table_count": {
+              "expected": 2,
+              "observed": 2
+            }
+          },
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/no_header.xlsx",
+          "fixture_strategy": "semantic_text",
+          "status": "success",
+          "error_type": null,
+          "ms": 2.022,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [
+            "SYN-4001"
+          ],
+          "extra_ids_expected": [
+            "SYN-4001"
+          ],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/password_protected.xlsx",
+          "fixture_strategy": "human_review",
+          "status": "failure",
+          "error_type": null,
+          "ms": 0.306,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "excel/shifted_header.xlsx",
+          "fixture_strategy": "deterministic_excel",
+          "status": "success",
+          "error_type": null,
+          "ms": 2.323,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 3
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 3
+            }
+          ]
+        },
+        {
+          "path": "other/scan.pdf",
+          "fixture_strategy": "ocr",
+          "status": "success",
+          "error_type": null,
+          "ms": 2684.444,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/embedded_object.pptx",
+          "fixture_strategy": "human_review",
+          "status": "success",
+          "error_type": null,
+          "ms": 5.977,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {},
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/freeform_text.pptx",
+          "fixture_strategy": "spatial_semantic",
+          "status": "success",
+          "error_type": null,
+          "ms": 4.268,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [
+            "SYN-3001"
+          ],
+          "extra_ids_expected": [
+            "SYN-3001"
+          ],
+          "structural_probes": {},
+          "spatial_anchor_located": true,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/grouped_shapes.pptx",
+          "fixture_strategy": "spatial_semantic",
+          "status": "success",
+          "error_type": null,
+          "ms": 4.098,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [
+            "SYN-5001"
+          ],
+          "extra_ids_expected": [
+            "SYN-5001"
+          ],
+          "structural_probes": {},
+          "spatial_anchor_located": true,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/image_heavy.pptx",
+          "fixture_strategy": "ocr",
+          "status": "success",
+          "error_type": null,
+          "ms": 5.991,
+          "gold_ids_recovered": 0,
+          "gold_ids_expected": 0,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {
+            "pictures": {
+              "expected": 1,
+              "observed": 1
+            }
+          },
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": []
+        },
+        {
+          "path": "powerpoint/native_table.pptx",
+          "fixture_strategy": "deterministic_ppt_table",
+          "status": "success",
+          "error_type": null,
+          "ms": 3.494,
+          "gold_ids_recovered": 3,
+          "gold_ids_expected": 3,
+          "extra_ids_recovered": [],
+          "extra_ids_expected": [],
+          "structural_probes": {
+            "table_count": {
+              "expected": 1,
+              "observed": 1
+            }
+          },
+          "spatial_anchor_located": null,
+          "hidden_sheet_price_emitted": false,
+          "records": [
+            {
+              "part": "SYN-1001",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1002",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            },
+            {
+              "part": "SYN-1003",
+              "row_recovered": true,
+              "complete_row": true,
+              "required_fields": 4,
+              "row_fields_found": 4,
+              "locations_expected": 3,
+              "exact_locations": 0,
+              "position_matches": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "docling_model_sha256": {
+    "RapidOcr/PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+    "RapidOcr/PP-OCRv6_det_small.pth": "fbdc74c97ea7b770ab22cbdc1bba01a52bdf1975efcf3442057356d622b05d54",
+    "RapidOcr/PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+    "RapidOcr/PP-OCRv6_rec_small.pth": "0107b2ad694ccc9b1db7cf9ed3ffbc93d1795d9e08d9cf823127243a87bce516",
+    "RapidOcr/ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+    "RapidOcr/ch_ppocr_mobile_v2.0_cls_mobile.pth": "bfe13860824b3365c0c7f7ccfcddc8ff11645c60051739ff18bc9913f60c98e1",
+    "docling-project--docling-layout-heron/model.safetensors": "00333a43451945aaf89db8ca9c0a17e75d1537c17db60fdb91aa95f4c7929e0c",
+    "docling-project--docling-layout-heron-onnx/model.onnx": "59c81a3a2923042d85034ffc487f8f47e4854117e879aef89b2b9f728fb4922a"
+  }
+}

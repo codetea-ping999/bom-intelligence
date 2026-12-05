@@ -83,12 +83,25 @@ _INSTRUCTIONS = (
 
 
 class OllamaExtractor:
-    def __init__(self, model: str, *, port: int = 11434, timeout: float = 90.0) -> None:
+    MAX_REQUEST_BYTES = 128 * 1024
+    MAX_RESPONSE_BYTES = 1024 * 1024
+
+    def __init__(
+        self, model: str, *, port: int = 11434, timeout: float = 90.0, require_local: bool = False
+    ) -> None:
+        name, _, tag = model.strip().lower().partition(":")
+        if name.endswith("-cloud") or tag == "cloud" or tag.endswith("-cloud"):
+            raise ValueError("choose a locally installed Ollama model for BOM evidence")
+        if not 1 <= port <= 65535:
+            raise ValueError("Ollama port must be between 1 and 65535")
         self.identity = ProviderIdentity(provider="ollama", model=model)
         self.port = port
         self.timeout = timeout
+        self.require_local = require_local
 
     def extract(self, request: SemanticRequest) -> SemanticResponse:
+        if len(request.evidence) > 64:
+            raise InvalidSemanticResponse("semantic request exceeds the evidence item limit")
         if not any((item.source.original_text or "").strip() for item in request.evidence):
             return SemanticResponse(warnings=("No source text to classify",))
         evidence = [
@@ -120,22 +133,12 @@ class OllamaExtractor:
             "format": schema,
             "options": {"temperature": 0},
         }
-        connection = HTTPConnection("127.0.0.1", self.port, timeout=self.timeout)
-        try:
-            connection.request(
-                "POST",
-                "/api/chat",
-                json.dumps(payload).encode(),
-                {"Content-Type": "application/json"},
-            )
-            response = connection.getresponse()
-            if response.status >= 500:
-                raise ConnectionError(f"Ollama service returned HTTP {response.status}")
-            if response.status != 200:
-                raise RuntimeError(f"Ollama request failed with HTTP {response.status}")
-            chat = _ChatResponse.model_validate_json(response.read())
-        finally:
-            connection.close()
+        body = json.dumps(payload).encode()
+        if len(body) > self.MAX_REQUEST_BYTES:
+            raise InvalidSemanticResponse("semantic request exceeds the evidence payload limit")
+        if self.require_local:
+            self._verify_local()
+        chat = _ChatResponse.model_validate_json(self._request("/api/chat", body))
 
         decision = _Decision.model_validate_json(chat.message.content)
         selected = decision.selected.candidate(request) if decision.selected else None
@@ -151,3 +154,40 @@ class OllamaExtractor:
                 else None,
             ),
         )
+
+    def _verify_local(self) -> None:
+        status = json.loads(self._request("/api/status"))
+        cloud = status.get("cloud") if isinstance(status, dict) else None
+        if not isinstance(cloud, dict) or cloud.get("disabled") is not True:
+            raise RuntimeError("review evidence requires Ollama with cloud features disabled")
+        metadata = json.loads(
+            self._request("/api/show", json.dumps({"model": self.identity.model}).encode())
+        )
+        if (
+            not isinstance(metadata, dict)
+            or metadata.get("remote_host")
+            or metadata.get("remote_model")
+        ):
+            raise RuntimeError("review evidence requires a locally installed model")
+
+    def _request(self, path: str, body: bytes | None = None) -> bytes:
+        timeout = self.timeout if path == "/api/chat" else min(self.timeout, 10.0)
+        connection = HTTPConnection("127.0.0.1", self.port, timeout=timeout)
+        try:
+            connection.request(
+                "GET" if body is None else "POST",
+                path,
+                body,
+                {"Content-Type": "application/json"},
+            )
+            response = connection.getresponse()
+            if response.status >= 500:
+                raise ConnectionError(f"Ollama service returned HTTP {response.status}")
+            if response.status != 200:
+                raise RuntimeError(f"Ollama request failed with HTTP {response.status}")
+            data = response.read(self.MAX_RESPONSE_BYTES + 1)
+            if len(data) > self.MAX_RESPONSE_BYTES:
+                raise InvalidSemanticResponse("semantic response exceeds the payload limit")
+            return data
+        finally:
+            connection.close()

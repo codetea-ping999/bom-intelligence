@@ -18,10 +18,19 @@ import datetime as dt
 import re
 from decimal import Decimal
 from enum import StrEnum
-from typing import Annotated, Self
+from typing import Annotated, Any, Self
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    SerializerFunctionWrapHandler,
+    StringConstraints,
+    model_serializer,
+    model_validator,
+)
 
+from bom_intelligence.models.conversion import ConversionRecord
 from bom_intelligence.models.document import DocumentType
 
 SCHEMA_VERSION = "1.0"
@@ -61,6 +70,26 @@ class MilestoneType(StrEnum):
     UNKNOWN = "unknown"
 
 
+class TextOrigin(StrEnum):
+    PDF_TEXT = "pdf_text"
+    OCR = "ocr"
+
+
+class BoundingBox(_Model):
+    """Fractional coordinates relative to a page or image, measured from top left."""
+
+    left: Confidence
+    top: Confidence
+    right: Confidence
+    bottom: Confidence
+
+    @model_validator(mode="after")
+    def _ordered(self) -> Self:
+        if not (self.left < self.right and self.top < self.bottom):
+            raise ValueError("bounding box must have positive width and height")
+        return self
+
+
 class SourceReference(_Model):
     """Exact location of a value inside a source document."""
 
@@ -76,6 +105,8 @@ class SourceReference(_Model):
         default=None, description="R<row>C<col> cell inside a slide/page table (1-based)"
     )
     original_text: str | None = None
+    bbox: BoundingBox | None = None
+    text_origin: TextOrigin | None = None
 
     @model_validator(mode="after")
     def _check_location(self) -> Self:
@@ -90,7 +121,19 @@ class SourceReference(_Model):
                 raise ValueError(f"invalid table cell: {self.table_cell!r}")
             if self.shape_id is None:
                 raise ValueError("table_cell requires shape_id")
+        if (self.bbox is None) != (self.text_origin is None) or (
+            self.bbox is not None and self.page is None
+        ):
+            raise ValueError("positioned text requires a page, bounding box, and text origin")
         return self
+
+    @model_serializer(mode="wrap")
+    def _serialize(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        payload: dict[str, Any] = handler(self)
+        if self.bbox is None:
+            payload.pop("bbox", None)
+            payload.pop("text_origin", None)
+        return payload
 
 
 class ExtractionEvidence(_Model):
@@ -158,6 +201,15 @@ class ExtractionMetadata(_Model):
     parser_version: NonEmptyStr
     warnings: tuple[str, ...] = ()
     evidence: tuple[ExtractionEvidence, ...] = ()
+    conversion: ConversionRecord | None = None
+
+    @model_serializer(mode="wrap")
+    def _serialize(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        result: dict[str, Any] = handler(self)
+        if self.conversion is None:
+            # Preserve the canonical bytes used by existing review item IDs.
+            result.pop("conversion", None)
+        return result
 
 
 class BOMRecord(_Model):

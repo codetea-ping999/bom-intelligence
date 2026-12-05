@@ -1,0 +1,134 @@
+{
+  "documents": 5,
+  "document_success_rate": 1.0,
+  "strategy_accuracy": 1.0,
+  "failure_class_accuracy": 1.0,
+  "layout_hint_accuracy": 1.0,
+  "records_expected": 6,
+  "records_predicted": 6,
+  "records_matched": 6,
+  "record_precision": 1.0,
+  "record_recall": 1.0,
+  "false_positive_rate": 0.0,
+  "field_exact_match": 1.0,
+  "field_exact_match_by_field": {
+    "part_name": 1.0,
+    "supplier": 1.0,
+    "cost_value": 1.0,
+    "currency": 1.0,
+    "cost_type": 1.0,
+    "schedule_date": 1.0,
+    "schedule_range": 1.0,
+    "milestone_type": 1.0
+  },
+  "provenance_accuracy": 1.0,
+  "assessment_outcomes": {
+    "candidates": 6,
+    "accept": 2,
+    "review": 4,
+    "reject": 0
+  },
+  "details": [
+    {
+      "path": "complex-layout.pdf",
+      "success": true,
+      "strategy": "spatial_semantic",
+      "expected_strategy": "spatial_semantic",
+      "codes": [
+        "FREEFORM_LAYOUT"
+      ],
+      "expected_codes": [
+        "FREEFORM_LAYOUT"
+      ],
+      "records": 0,
+      "expected_records": 0
+    },
+    {
+      "path": "low-quality.png",
+      "success": true,
+      "strategy": "human_review",
+      "expected_strategy": "human_review",
+      "codes": [
+        "IMAGE_ONLY",
+        "OCR_UNCERTAIN"
+      ],
+      "expected_codes": [
+        "IMAGE_ONLY",
+        "OCR_UNCERTAIN"
+      ],
+      "records": 0,
+      "expected_records": 0
+    },
+    {
+      "path": "native-table.pdf",
+      "success": true,
+      "strategy": "deterministic_pdf_table",
+      "expected_strategy": "deterministic_pdf_table",
+      "codes": [],
+      "expected_codes": [],
+      "records": 2,
+      "expected_records": 2
+    },
+    {
+      "path": "scanned-table.pdf",
+      "success": true,
+      "strategy": "ocr",
+      "expected_strategy": "ocr",
+      "codes": [
+        "IMAGE_ONLY"
+      ],
+      "expected_codes": [
+        "IMAGE_ONLY"
+      ],
+      "records": 2,
+      "expected_records": 2
+    },
+    {
+      "path": "screenshot.png",
+      "success": true,
+      "strategy": "ocr",
+      "expected_strategy": "ocr",
+      "codes": [
+        "IMAGE_ONLY"
+      ],
+      "expected_codes": [
+        "IMAGE_ONLY"
+      ],
+      "records": 2,
+      "expected_records": 2
+    }
+  ],
+  "ocr": {
+    "documents": 3,
+    "document_success_rate": 1.0,
+    "strategy_accuracy": 1.0,
+    "failure_class_accuracy": 1.0,
+    "layout_hint_accuracy": 1.0,
+    "records_expected": 4,
+    "records_predicted": 4,
+    "records_matched": 4,
+    "record_precision": 1.0,
+    "record_recall": 1.0,
+    "false_positive_rate": 0.0,
+    "field_exact_match": 1.0,
+    "field_exact_match_by_field": {
+      "part_name": 1.0,
+      "supplier": 1.0,
+      "cost_value": 1.0,
+      "currency": 1.0,
+      "cost_type": 1.0,
+      "schedule_date": 1.0,
+      "schedule_range": 1.0,
+      "milestone_type": 1.0
+    },
+    "provenance_accuracy": 1.0,
+    "assessment_outcomes": {
+      "candidates": 4,
+      "accept": 0,
+      "review": 4,
+      "reject": 0
+    },
+    "record_miss_rate": 0.0,
+    "field_error_rate": 0.0
+  }
+}
