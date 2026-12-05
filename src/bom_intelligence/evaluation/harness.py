@@ -104,11 +104,21 @@ def result_to_gold(result: DocumentResult) -> GoldDocument:
 
 
 def load_gold(gold_dir: Path) -> list[GoldDocument]:
+    if not gold_dir.is_dir():
+        raise ValueError("gold directory does not exist")
     docs = [
         GoldDocument.model_validate_json(p.read_text(encoding="utf-8"))
         for p in sorted(gold_dir.rglob("*.json"))
     ]
+    _validate_gold(docs)
     return sorted(docs, key=lambda d: d.path)
+
+
+def _validate_gold(gold: list[GoldDocument]) -> None:
+    if not gold:
+        raise ValueError("gold set is empty")
+    if len({doc.path for doc in gold}) != len(gold):
+        raise ValueError("gold set has duplicate document paths")
 
 
 def write_gold(results: list[DocumentResult], gold_dir: Path) -> None:
@@ -137,6 +147,7 @@ def _matches_gold(predicted: GoldRecord, expected: GoldRecord) -> bool:
 
 def evaluate(results: list[DocumentResult], gold: list[GoldDocument]) -> dict[str, object]:
     """Return machine-readable metrics (deterministic key order)."""
+    _validate_gold(gold)
     by_path = {r.path: r for r in results}
     docs_ok = strategy_ok = codes_ok = layout_ok = layout_total = 0
     expected_records = predicted_records = matched_records = 0

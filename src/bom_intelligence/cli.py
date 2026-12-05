@@ -94,7 +94,11 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
     from bom_intelligence.evaluation import evaluate, load_gold
     from bom_intelligence.pipeline import read_results
 
-    metrics = evaluate(read_results(Path(args.results_dir)), load_gold(Path(args.gold)))
+    try:
+        metrics = evaluate(read_results(Path(args.results_dir)), load_gold(Path(args.gold)))
+    except (OSError, ValueError) as exc:
+        print(f"evaluate: {exc}", file=sys.stderr)
+        return 2
     text = json.dumps(metrics, ensure_ascii=False, indent=2)
     if args.output:
         Path(args.output).parent.mkdir(parents=True, exist_ok=True)
