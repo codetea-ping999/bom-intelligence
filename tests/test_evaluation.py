@@ -31,6 +31,30 @@ def test_gold_covers_every_fixture() -> None:
     assert {g.path for g in gold} == set(FIXTURES)
 
 
+def test_gold_rejects_missing_empty_and_duplicate_sets(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="does not exist"):
+        load_gold(tmp_path / "missing")
+    with pytest.raises(ValueError, match="empty"):
+        load_gold(tmp_path)
+    example = next(GOLD.rglob("*.json")).read_text(encoding="utf-8")
+    (tmp_path / "one.json").write_text(example, encoding="utf-8")
+    (tmp_path / "two.json").write_text(example, encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate"):
+        load_gold(tmp_path)
+    doc = load_gold(GOLD)[0]
+    with pytest.raises(ValueError, match="duplicate"):
+        evaluate([], [doc, doc])
+
+
+def test_cli_rejects_empty_gold_without_creating_metrics(
+    run: tuple[Path, list[DocumentResult]], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    output = tmp_path / "metrics.json"
+    assert main(["evaluate", str(run[0]), "--gold", str(tmp_path), "-o", str(output)]) == 2
+    assert "gold set is empty" in capsys.readouterr().err
+    assert not output.exists()
+
+
 def test_gold_clean_records_match_fixture_source_of_truth() -> None:
     """Gold values are checked against the generator, not against extractor output."""
     gold = {g.path: g for g in load_gold(GOLD)}

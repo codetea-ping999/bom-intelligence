@@ -106,11 +106,21 @@ def result_to_gold(result: DocumentResult) -> GoldDocument:
 
 
 def load_gold(gold_dir: Path) -> list[GoldDocument]:
+    if not gold_dir.is_dir():
+        raise ValueError("gold directory does not exist")
     docs = [
         GoldDocument.model_validate_json(p.read_text(encoding="utf-8"))
         for p in sorted(gold_dir.rglob("*.json"))
     ]
+    _validate_gold(docs)
     return sorted(docs, key=lambda d: d.path)
+
+
+def _validate_gold(gold: list[GoldDocument]) -> None:
+    if not gold:
+        raise ValueError("gold set is empty")
+    if len({doc.path for doc in gold}) != len(gold):
+        raise ValueError("gold set has duplicate document paths")
 
 
 def write_gold(results: list[DocumentResult], gold_dir: Path) -> None:
@@ -139,6 +149,7 @@ def _matches_gold(predicted: GoldRecord, expected: GoldRecord) -> bool:
 
 def evaluate(results: list[DocumentResult], gold: list[GoldDocument]) -> dict[str, object]:
     """Evaluate the full suite and the explicitly annotated OCR cohort separately."""
+    _validate_gold(gold)
     metrics = _evaluate(results, gold)
     ocr_gold = [document for document in gold if document.text_origin is TextOrigin.OCR]
     if ocr_gold:
