@@ -149,7 +149,6 @@ def _matches_gold(predicted: GoldRecord, expected: GoldRecord) -> bool:
 
 def evaluate(results: list[DocumentResult], gold: list[GoldDocument]) -> dict[str, object]:
     """Evaluate the full suite and the explicitly annotated OCR cohort separately."""
-    _validate_gold(gold)
     metrics = _evaluate(results, gold)
     ocr_gold = [document for document in gold if document.text_origin is TextOrigin.OCR]
     if ocr_gold:
@@ -183,6 +182,7 @@ def _evaluate(
     results: list[DocumentResult], gold: list[GoldDocument], *, error_rates: bool = False
 ) -> dict[str, object]:
     by_path = {r.path: r for r in results}
+    _validate_gold(gold)
     outcome_counts = {status.value: 0 for status in AssessmentStatus}
     docs_ok = strategy_ok = codes_ok = layout_ok = layout_total = 0
     expected_records = predicted_records = matched_records = 0
