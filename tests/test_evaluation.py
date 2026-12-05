@@ -99,12 +99,39 @@ def test_duplicate_part_numbers_reserve_exact_matches(
         update={"part": record.part.model_copy(update={"part_name": "other"})}
     )
     gold_record = record_to_gold(record)
+    # Gold may specify only part provenance even when the prediction has more.
+    gold_record = gold_record.model_copy(
+        update={"provenance": {"part_number": gold_record.provenance["part_number"]}}
+    )
     gold = next(doc for doc in load_gold(GOLD) if doc.path == result.path)
     gold = gold.model_copy(
         update={"records": (gold_record.model_copy(update={"part_name": "missing"}), gold_record)}
     )
     metrics = evaluate([result.model_copy(update={"records": (record, other)})], [gold])
     assert metrics["field_exact_match_by_field"]["part_name"] == 0.5
+
+
+def test_partial_provenance_matches_do_not_consume_specific_match(
+    run: tuple[Path, list[DocumentResult]],
+) -> None:
+    _, results = run
+    result = next(r for r in results if r.path == "excel/clean_table.xlsx")
+    record = result.records[0]
+    assert record.part.source is not None
+    other_source = record.part.source.model_copy(update={"cell_range": "A99"})
+    other = record.model_copy(
+        update={"part": record.part.model_copy(update={"source": other_source})}
+    )
+    gold_record = record_to_gold(record)
+    broad = gold_record.model_copy(update={"provenance": {}})
+    specific = gold_record.model_copy(
+        update={"provenance": {"part_number": gold_record.provenance["part_number"]}}
+    )
+    gold = next(doc for doc in load_gold(GOLD) if doc.path == result.path)
+    gold = gold.model_copy(update={"records": (broad, specific)})
+    metrics = evaluate([result.model_copy(update={"records": (record, other)})], [gold])
+    assert metrics["provenance_accuracy"] == 1.0
+    assert metrics["document_success_rate"] == 1.0
 
 
 def test_cli_evaluate_and_report(run: tuple[Path, list[DocumentResult]], tmp_path: Path) -> None:

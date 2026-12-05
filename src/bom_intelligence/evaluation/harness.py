@@ -123,6 +123,18 @@ def _ratio(num: int, den: int) -> float | None:
     return None if den == 0 else round(num / den, 4)
 
 
+def _matches_gold(predicted: GoldRecord, expected: GoldRecord) -> bool:
+    return (
+        predicted.part_number == expected.part_number
+        and all(getattr(predicted, name) == getattr(expected, name) for name in RECORD_FIELDS)
+        and all(
+            predicted.provenance.get(name) == expected.provenance[name]
+            for name in PROVENANCE_FIELDS
+            if name in expected.provenance
+        )
+    )
+
+
 def evaluate(results: list[DocumentResult], gold: list[GoldDocument]) -> dict[str, object]:
     """Return machine-readable metrics (deterministic key order)."""
     by_path = {r.path: r for r in results}
@@ -156,14 +168,44 @@ def evaluate(results: list[DocumentResult], gold: list[GoldDocument]) -> dict[st
         pred_by_pn: dict[str, list[GoldRecord]] = {}
         for item in predicted:
             pred_by_pn.setdefault(item.part_number, []).append(item)
-        # Reserve exact matches before assigning imperfect matches for duplicate part numbers.
+        # Reserve as many exact matches as possible, even with partial provenance.
         matches: list[GoldRecord | None] = [None] * len(doc.records)
-        for index, g in enumerate(doc.records):
-            candidates = pred_by_pn.get(g.part_number, [])
-            exact = next((c for c in candidates if c == g), None)
-            if exact is not None:
-                matches[index] = exact
-                candidates.remove(exact)
+        by_number: dict[str, list[int]] = {}
+        for index, candidate in enumerate(predicted):
+            by_number.setdefault(candidate.part_number, []).append(index)
+        gold_to_pred: dict[int, int] = {}
+        pred_to_gold: dict[int, int] = {}
+        for start in range(len(doc.records)):
+            queue = [start]
+            seen_gold = {start}
+            parent: dict[int, int] = {}
+            free: int | None = None
+            for gold_index in queue:
+                for pred_index in by_number.get(doc.records[gold_index].part_number, []):
+                    if pred_index in parent or not _matches_gold(
+                        predicted[pred_index], doc.records[gold_index]
+                    ):
+                        continue
+                    parent[pred_index] = gold_index
+                    owner = pred_to_gold.get(pred_index)
+                    if owner is None:
+                        free = pred_index
+                        break
+                    if owner not in seen_gold:
+                        seen_gold.add(owner)
+                        queue.append(owner)
+                if free is not None:
+                    break
+            while free is not None:
+                gold_index = parent[free]
+                previous = gold_to_pred.get(gold_index)
+                gold_to_pred[gold_index] = free
+                pred_to_gold[free] = gold_index
+                free = previous
+        for gold_index, pred_index in gold_to_pred.items():
+            match = predicted[pred_index]
+            matches[gold_index] = match
+            pred_by_pn[match.part_number].remove(match)
         doc_records_exact = len(predicted) == len(doc.records)
         for index, g in enumerate(doc.records):
             candidates = pred_by_pn.get(g.part_number, [])
