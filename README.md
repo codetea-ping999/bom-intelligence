@@ -308,6 +308,8 @@ separately. `false_positive_rate` is the fraction of predicted records without a
 matching gold part number (false positives divided by predictions), not the
 false-positive rate over negative cases. Results outside the selected gold documents
 are not scored. A metric with no applicable denominator is `null`.
+`results_unscored` counts run documents outside the gold set; `gold_missing` counts
+gold documents absent from the run. Duplicate document paths are rejected.
 
 ## Initial MVP
 

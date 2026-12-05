@@ -1,5 +1,7 @@
 {
   "documents": 19,
+  "results_unscored": 0,
+  "gold_missing": 0,
   "document_success_rate": 1.0,
   "strategy_accuracy": 1.0,
   "failure_class_accuracy": 1.0,
