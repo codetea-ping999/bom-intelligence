@@ -33,6 +33,11 @@ def test_xlsm_inventory_profile_and_extraction(
     def no_subprocess(*_args: object, **_kwargs: object) -> None:
         pytest.fail("profiling or extraction attempted to launch a process")
 
+    def fake_git(args: list[str], **_kwargs: object) -> str:
+        assert args[0] == "git" and args[-2:] == ["rev-parse", "HEAD"]
+        return "synthetic-revision"
+
+    monkeypatch.setattr("subprocess.check_output", fake_git)
     monkeypatch.setattr("subprocess.Popen", no_subprocess)
     (entry,) = scan_directory(root)
     assert entry.document_type is DocumentType.XLSM and entry.supported
