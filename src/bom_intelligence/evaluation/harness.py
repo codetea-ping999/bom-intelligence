@@ -147,8 +147,8 @@ def _matches_gold(predicted: GoldRecord, expected: GoldRecord) -> bool:
 
 def evaluate(results: list[DocumentResult], gold: list[GoldDocument]) -> dict[str, object]:
     """Return machine-readable metrics (deterministic key order)."""
-    _validate_gold(gold)
     by_path = {r.path: r for r in results}
+    _validate_gold(gold)
     docs_ok = strategy_ok = codes_ok = layout_ok = layout_total = 0
     expected_records = predicted_records = matched_records = 0
     field_total = field_ok = prov_total = prov_ok = 0
