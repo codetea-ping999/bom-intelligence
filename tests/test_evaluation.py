@@ -55,6 +55,16 @@ def test_cli_rejects_empty_gold_without_creating_metrics(
     assert not output.exists()
 
 
+@pytest.mark.parametrize("provenance", [{"part_numbr": "BOM!A2"}, {"part_number": " "}])
+def test_gold_rejects_invalid_provenance(tmp_path: Path, provenance: dict[str, str]) -> None:
+    source = GOLD / "excel" / "clean_table.xlsx.json"
+    document = json.loads(source.read_text(encoding="utf-8"))
+    document["records"][0]["provenance"] = provenance
+    (tmp_path / "example.json").write_text(json.dumps(document), encoding="utf-8")
+    with pytest.raises(ValueError, match="provenance"):
+        load_gold(tmp_path)
+
+
 def test_evaluation_reports_unscored_results_and_rejects_duplicates(
     run: tuple[Path, list[DocumentResult]],
 ) -> None:
