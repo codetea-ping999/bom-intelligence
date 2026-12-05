@@ -55,6 +55,20 @@ def test_cli_rejects_empty_gold_without_creating_metrics(
     assert not output.exists()
 
 
+def test_evaluation_reports_unscored_results_and_rejects_duplicates(
+    run: tuple[Path, list[DocumentResult]],
+) -> None:
+    _, results = run
+    gold = [doc for doc in load_gold(GOLD) if doc.path == "excel/clean_table.xlsx"]
+    metrics = evaluate(results, gold)
+    assert metrics["results_unscored"] == len(results) - 1
+    assert metrics["gold_missing"] == 0
+    missing = evaluate([r for r in results if r.path != gold[0].path], gold)
+    assert missing["gold_missing"] == 1
+    with pytest.raises(ValueError, match="duplicate"):
+        evaluate([results[0], results[0]], gold)
+
+
 def test_gold_clean_records_match_fixture_source_of_truth() -> None:
     """Gold values are checked against the generator, not against extractor output."""
     gold = {g.path: g for g in load_gold(GOLD)}

@@ -149,6 +149,9 @@ def evaluate(results: list[DocumentResult], gold: list[GoldDocument]) -> dict[st
     """Return machine-readable metrics (deterministic key order)."""
     by_path = {r.path: r for r in results}
     _validate_gold(gold)
+    if len(by_path) != len(results):
+        raise ValueError("results have duplicate document paths")
+    gold_paths = {doc.path for doc in gold}
     docs_ok = strategy_ok = codes_ok = layout_ok = layout_total = 0
     expected_records = predicted_records = matched_records = 0
     field_total = field_ok = prov_total = prov_ok = 0
@@ -259,6 +262,8 @@ def evaluate(results: list[DocumentResult], gold: list[GoldDocument]) -> dict[st
     false_positives = predicted_records - matched_records
     return {
         "documents": len(gold),
+        "results_unscored": len(by_path.keys() - gold_paths),
+        "gold_missing": len(gold_paths - by_path.keys()),
         "document_success_rate": _ratio(docs_ok, len(gold)),
         "strategy_accuracy": _ratio(strategy_ok, len(gold)),
         "failure_class_accuracy": _ratio(codes_ok, len(gold)),
