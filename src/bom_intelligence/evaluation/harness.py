@@ -119,6 +119,12 @@ def _validate_gold(gold: list[GoldDocument]) -> None:
         raise ValueError("gold set is empty")
     if len({doc.path for doc in gold}) != len(gold):
         raise ValueError("gold set has duplicate document paths")
+    for doc in gold:
+        for record in doc.records:
+            if record.provenance.keys() - set(PROVENANCE_FIELDS):
+                raise ValueError("gold record has unknown provenance keys")
+            if any(not location.strip() for location in record.provenance.values()):
+                raise ValueError("gold record has an empty provenance location")
 
 
 def write_gold(results: list[DocumentResult], gold_dir: Path) -> None:

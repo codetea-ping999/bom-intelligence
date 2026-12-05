@@ -96,6 +96,8 @@ false-positive rate over negative cases. Results outside the selected gold docum
 are not scored. A metric with no applicable denominator is `null`.
 `results_unscored` counts run documents outside the gold set; `gold_missing` counts
 gold documents absent from the run. Duplicate document paths are rejected.
+Gold provenance accepts the keys `part_number`, `cost`, and `schedule`; unknown
+keys and empty locations are rejected so misspelled annotations are not ignored.
 
 ## Initial MVP
 
