@@ -181,9 +181,9 @@ def evaluate(results: list[DocumentResult], gold: list[GoldDocument]) -> dict[st
 def _evaluate(
     results: list[DocumentResult], gold: list[GoldDocument], *, error_rates: bool = False
 ) -> dict[str, object]:
+    outcome_counts = {status.value: 0 for status in AssessmentStatus}
     by_path = {r.path: r for r in results}
     _validate_gold(gold)
-    outcome_counts = {status.value: 0 for status in AssessmentStatus}
     docs_ok = strategy_ok = codes_ok = layout_ok = layout_total = 0
     expected_records = predicted_records = matched_records = 0
     field_total = field_ok = prov_total = prov_ok = 0
