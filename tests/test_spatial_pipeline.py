@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -86,6 +87,13 @@ def test_pdf_and_ocr_with_positioned_evidence(
     assert isinstance(ocr, dict) and ocr["record_miss_rate"] == ocr["field_error_rate"] == 0.0
     assert ocr["assessment_outcomes"] == {"candidates": 4, "accept": 0, "review": 4, "reject": 0}
 
+    assert main(["report", str(run)]) == 0
+    summary = json.loads((run / "report/summary.json").read_text(encoding="utf-8"))
+    assert summary["deterministic"]["records"] == 2
+    assert "Records extracted deterministically: 2" in (run / "report/report.md").read_text(
+        encoding="utf-8"
+    )
+
 
 def test_pdf_ocr_escalates_only_image_pages(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
@@ -126,3 +134,6 @@ def test_pdf_ocr_escalates_only_image_pages(
         (2, TextOrigin.OCR),
         (2, TextOrigin.OCR),
     ]
+    assert main(["report", str(run), "--shareable"]) == 0
+    summary = json.loads((run / "report-shareable/summary.json").read_text(encoding="utf-8"))
+    assert summary["deterministic"]["records"] == 2
