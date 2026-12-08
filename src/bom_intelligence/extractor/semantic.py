@@ -74,6 +74,10 @@ class ProviderFailureCode(StrEnum):
     PROVIDER_ERROR = "provider_error"
 
 
+class InvalidSemanticResponse(ValueError):
+    """An adapter returned a syntactically valid but unsupported mapping."""
+
+
 class SemanticExtractionError(Exception):
     def __init__(
         self, code: ProviderFailureCode, request_id: str, identity: ProviderIdentity
@@ -99,7 +103,7 @@ def extract_semantic(
         raise SemanticExtractionError(
             ProviderFailureCode.UNAVAILABLE, request.request_id, identity
         ) from exc
-    except ValidationError as exc:
+    except (ValidationError, InvalidSemanticResponse) as exc:
         raise SemanticExtractionError(
             ProviderFailureCode.INVALID_RESPONSE, request.request_id, identity
         ) from exc

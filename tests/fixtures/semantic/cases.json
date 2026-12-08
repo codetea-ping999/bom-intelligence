@@ -1,0 +1,12 @@
+[
+  {"id":"case-01","document":"excel/clean_table.xlsx","locations":["BOM!A1","BOM!A2"],"roles":["label","value"],"field":"part_number","required":["BOM!A1"]},
+  {"id":"case-02","document":"excel/alias_variation.xlsx","locations":["BOM!C1","BOM!C2"],"roles":["label","value"],"field":"cost","subtype":"production","required":["BOM!C1"]},
+  {"id":"case-03","document":"excel/alias_variation.xlsx","locations":["BOM!D1","BOM!D2"],"roles":["label","value"],"field":"schedule","subtype":"delivery","required":["BOM!D1"]},
+  {"id":"case-04","document":"excel/merged_header.xlsx","locations":["BOM!C2","BOM!C1","BOM!C3"],"roles":["label","parent header","value"],"field":"cost","subtype":"prototype","required":["BOM!C2","BOM!C1"]},
+  {"id":"case-05","document":"excel/merged_header.xlsx","locations":["BOM!D2","BOM!C1","BOM!D3"],"roles":["label","parent header","value"],"field":"cost","subtype":"production","required":["BOM!D2","BOM!C1"]},
+  {"id":"case-06","document":"powerpoint/freeform_text.pptx","locations":["s1#6"],"roles":["label"],"field":"schedule","subtype":"delivery","required":["s1#6"]},
+  {"id":"case-07","document":"excel/formula_values.xlsx","locations":["BOM!C1","BOM!C2"],"roles":["label","value"]},
+  {"id":"case-08","document":"excel/no_header.xlsx","locations":["BOM!B4"],"roles":["label"]},
+  {"id":"case-09","document":"excel/shifted_header.xlsx","locations":["BOM!A2"],"roles":["label"]},
+  {"id":"case-10","document":"excel/merged_header.xlsx","locations":["BOM!C2"],"roles":["label"]}
+]
