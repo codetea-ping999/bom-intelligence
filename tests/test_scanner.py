@@ -67,6 +67,28 @@ def test_unreadable_file_recorded(tmp_path: Path) -> None:
     assert entries["ok.xlsx"].error is None
 
 
+def test_file_symlink_is_not_hashed(tmp_path: Path) -> None:
+    root = tmp_path / "input"
+    root.mkdir()
+    outside = tmp_path / "private.xlsx"
+    outside.write_bytes(b"private source")
+    try:
+        (root / "linked.xlsx").symlink_to(outside)
+    except (OSError, NotImplementedError):
+        pytest.skip("symlink creation unavailable")
+    (entry,) = scan_directory(root)
+    assert entry.error is not None and entry.error.code == "NON_REGULAR_INPUT"
+    assert entry.sha256 is None and not entry.supported
+
+
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="requires FIFO support")
+def test_fifo_is_not_opened(tmp_path: Path) -> None:
+    os.mkfifo(tmp_path / "pipe.xlsx")
+    (entry,) = scan_directory(tmp_path)
+    assert entry.error is not None and entry.error.code == "NON_REGULAR_INPUT"
+    assert entry.sha256 is None and not entry.supported
+
+
 def test_scanner_does_not_modify_files(tmp_path: Path) -> None:
     _tree(tmp_path)
     before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in tmp_path.rglob("*") if p.is_file()}
