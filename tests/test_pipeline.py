@@ -97,7 +97,16 @@ def test_exact_cell_provenance(results: dict[str, object]) -> None:
     assert record.schedules[0].source.cell_range == "F6"
     assert record.part.source.filename == "excel/shifted_header.xlsx"
     assert len(record.part.source.file_sha256) == 64
-    assert [e.source.cell_range for e in record.metadata.evidence] == ["C5", "D5", "E5", "F5"]
+    assert [e.source.cell_range for e in record.metadata.evidence] == [
+        "C5",
+        "D5",
+        "E5",
+        "F5",
+        "C6",
+        "D6",
+        "E6",
+        "F6",
+    ]
 
 
 def test_alias_header_subtypes(results: dict[str, object]) -> None:
@@ -164,7 +173,12 @@ def test_results_round_trip(results: dict[str, object]) -> None:
     for path, result in results.items():
         if path != "__dir__":
             assert reread[path] == result
-    assert (out / "records.jsonl").read_text(encoding="utf-8").count("\n") == 18
+    assert (out / "records.jsonl").read_text(encoding="utf-8").count("\n") == 3
+    assert [a.status.value for a in reread["excel/formula_values.xlsx"].assessments] == [
+        "review",
+        "review",
+        "review",
+    ]
 
 
 def test_crash_in_one_document_does_not_stop_batch(fixture_dir: Path, tmp_path: Path) -> None:

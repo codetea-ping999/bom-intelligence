@@ -1,0 +1,11 @@
+{
+  "path": "low-quality.png",
+  "expected_strategy": "human_review",
+  "expected_codes": [
+    "IMAGE_ONLY",
+    "OCR_UNCERTAIN"
+  ],
+  "layout_hint": "image_only",
+  "text_origin": "ocr",
+  "records": []
+}

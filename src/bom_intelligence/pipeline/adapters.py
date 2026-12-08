@@ -13,10 +13,15 @@ from bom_intelligence.pipeline.contracts import (
     ExtractionResult,
     RouteStrategy,
 )
+from bom_intelligence.pipeline.spatial import (
+    OcrTableExtractor,
+    PdfTableExtractor,
+    SpatialProfilerAdapter,
+)
 from bom_intelligence.profiler.common import ProfileBase
 from bom_intelligence.profiler.excel import ExcelProfile, profile_excel
 from bom_intelligence.profiler.powerpoint import PowerPointProfile, profile_powerpoint
-from bom_intelligence.vocabulary import Vocabulary
+from bom_intelligence.vocabulary import Vocabulary, default_vocabulary
 
 _EXCEL_TYPES = frozenset({DocumentType.XLSX, DocumentType.XLSM})
 
@@ -117,8 +122,25 @@ class PowerPointTableExtractor:
         )
 
 
-def default_registry(vocabulary: Vocabulary | None = None) -> AdapterRegistry:
-    return AdapterRegistry(
-        profilers=[ExcelProfilerAdapter(vocabulary), PowerPointProfilerAdapter(vocabulary)],
-        extractors=[ExcelTableExtractor(), PowerPointTableExtractor()],
+def default_registry(
+    vocabulary: Vocabulary | None = None,
+    *,
+    ocr_language: str | None = None,
+) -> AdapterRegistry:
+    vocabulary = vocabulary or default_vocabulary()
+    registry = AdapterRegistry(
+        profilers=[
+            ExcelProfilerAdapter(vocabulary),
+            PowerPointProfilerAdapter(vocabulary),
+            SpatialProfilerAdapter(vocabulary, allow_ocr=ocr_language is not None),
+        ],
+        extractors=[
+            ExcelTableExtractor(),
+            PowerPointTableExtractor(),
+            PdfTableExtractor(vocabulary),
+        ],
+        vocabulary=vocabulary,
     )
+    if ocr_language is not None:
+        registry.register_extractor(OcrTableExtractor(vocabulary, ocr_language))
+    return registry

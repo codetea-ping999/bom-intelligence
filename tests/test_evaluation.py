@@ -104,6 +104,22 @@ def test_metrics_match_tracked_baseline(run: tuple[Path, list[DocumentResult]]) 
     assert summary == baseline, "extraction behaviour changed; update gold/baseline deliberately"
 
 
+def test_assessment_outcomes_exclude_documents_outside_gold(
+    run: tuple[Path, list[DocumentResult]],
+) -> None:
+    _, results = run
+    path = "excel/clean_table.xlsx"
+    gold = [document for document in load_gold(GOLD) if document.path == path]
+    metrics = evaluate(results, gold)
+
+    assert metrics["assessment_outcomes"] == {
+        "candidates": len(CLEAN_ROWS),
+        "accept": 0,
+        "review": len(CLEAN_ROWS),
+        "reject": 0,
+    }
+
+
 def test_regression_changes_metric(run: tuple[Path, list[DocumentResult]]) -> None:
     _, results = run
     broken = [
