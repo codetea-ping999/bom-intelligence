@@ -50,9 +50,26 @@ class InventoryEntry(BaseModel):
     error: ScanError | None = None
 
 
+_FILE_ATTRIBUTE_REPARSE_POINT = 0x400
+
+
+def _is_reparse_dir(path: Path) -> bool:
+    """True for a Windows directory junction / reparse point.
+
+    ``os.walk(followlinks=False)`` only skips symlinks; a junction is not reported as a
+    symlink on Windows, so it would be followed and can lead outside the scan root.
+    """
+    try:
+        attrs = getattr(os.lstat(path), "st_file_attributes", 0)
+    except OSError:
+        return False
+    return bool(attrs & _FILE_ATTRIBUTE_REPARSE_POINT)
+
+
 def _iter_files(root: Path, errors: list[OSError], exclude: Path | None = None) -> Iterable[Path]:
-    # Do not follow directory symlinks: avoids cycles and escaping the scan root.
+    # Do not follow directory symlinks or junctions: avoids cycles and escaping the scan root.
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False, onerror=errors.append):
+        dirnames[:] = [d for d in dirnames if not _is_reparse_dir(Path(dirpath) / d)]
         if exclude is not None:
             dirnames[:] = [d for d in dirnames if (Path(dirpath) / d).resolve() != exclude]
         dirnames.sort()

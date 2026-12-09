@@ -80,6 +80,30 @@ def test_file_symlink_is_not_hashed(tmp_path: Path) -> None:
     assert entry.sha256 is None and not entry.supported
 
 
+@pytest.mark.skipif(sys.platform != "win32", reason="directory junctions are Windows-only")
+def test_directory_junction_is_not_followed(tmp_path: Path) -> None:
+    import subprocess
+
+    root = tmp_path / "input"
+    root.mkdir()
+    (root / "inside.xlsx").write_bytes(b"inside")
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "private.xlsx").write_bytes(b"private source")
+    result = subprocess.run(
+        ["cmd", "/c", "mklink", "/J", str(root / "linked"), str(outside)],
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        pytest.skip("junction creation unavailable")
+    try:
+        names = [e.filename for e in scan_directory(root)]
+    finally:
+        os.rmdir(root / "linked")  # removes the junction only, never the target
+    assert names == ["inside.xlsx"]
+    assert (outside / "private.xlsx").exists()
+
+
 @pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="requires FIFO support")
 def test_fifo_is_not_opened(tmp_path: Path) -> None:
     os.mkfifo(tmp_path / "pipe.xlsx")
