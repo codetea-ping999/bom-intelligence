@@ -100,7 +100,7 @@ Target business output:
 - [Issue #12 — AI semantic mapper prototype](https://github.com/codetea-ping999/bom-intelligence/issues/12)
 - [Issue #13 — Validation, confidence, and escalation policy](https://github.com/codetea-ping999/bom-intelligence/issues/13)
 
-The provider contract, mapper, and validation are under review in [PR #24](https://github.com/codetea-ping999/bom-intelligence/pull/24), [PR #25](https://github.com/codetea-ping999/bom-intelligence/pull/25), and [PR #26](https://github.com/codetea-ping999/bom-intelligence/pull/26), in that order. Representative local or sanitized documents with independently annotated expected results are still needed to evaluate the gate.
+The provider contract, mapper, and validation were merged in [PR #24](https://github.com/codetea-ping999/bom-intelligence/pull/24), [PR #25](https://github.com/codetea-ping999/bom-intelligence/pull/25), and [PR #26](https://github.com/codetea-ping999/bom-intelligence/pull/26), in that order. Representative local or sanitized documents with independently annotated expected results are still needed to evaluate the gate.
 
 ### Gate 3 — AI value proof
 
@@ -123,7 +123,7 @@ If AI does not improve the metrics, do not force it into the architecture.
 - [Issue #15 — Resumable batch runtime and observability](https://github.com/codetea-ping999/bom-intelligence/issues/15)
 - [Issue #16 — Security/privacy/confidential-document policy](https://github.com/codetea-ping999/bom-intelligence/issues/16)
 
-Review, resumption, and confidential-document handling are under review in [PR #26](https://github.com/codetea-ping999/bom-intelligence/pull/26). Automated tests cover mixed success and failure and checkpoint reuse. A representative operational batch remains to be verified.
+Review, resumption, and confidential-document handling were merged in [PR #26](https://github.com/codetea-ping999/bom-intelligence/pull/26). Automated tests cover mixed success and failure and checkpoint reuse. A representative operational batch remains to be verified.
 
 ### Gate 4 — Operational PoC
 
@@ -148,7 +148,7 @@ A batch should be able to:
 - [Issue #18 — Legacy Office compatibility strategy](https://github.com/codetea-ping999/bom-intelligence/issues/18)
 - [Issue #19 — Benchmark native parsers vs general document engines](https://github.com/codetea-ping999/bom-intelligence/issues/19)
 
-The three coverage changes are under review in [PR #26](https://github.com/codetea-ping999/bom-intelligence/pull/26). The [benchmark report](docs/document-engine-benchmark.md) records results on generated fixtures and the decision to keep native Office extraction as the primary path.
+The three coverage changes were merged in [PR #26](https://github.com/codetea-ping999/bom-intelligence/pull/26). The [benchmark report](docs/document-engine-benchmark.md) records results on generated fixtures and the decision to keep native Office extraction as the primary path.
 
 Potential later work:
 - deterministic PowerPoint table extractor
