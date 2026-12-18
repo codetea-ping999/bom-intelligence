@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from http import HTTPStatus
 from http.client import HTTPConnection
 from pathlib import Path
@@ -157,7 +158,8 @@ def test_reviewed_semantic_cli_scores_only_explicit_expectations(
     }
     assert report["details"][1]["subtype_scored"] is False
     assert report["details"][1]["provenance_scored"] is True
-    assert output.stat().st_mode & 0o077 == 0
+    if sys.platform != "win32":  # Windows reports no POSIX mode bits
+        assert output.stat().st_mode & 0o077 == 0
     assert "details" not in json.loads(capsys.readouterr().out)
     assert all(
         text not in output.read_text() for text in ("private reviewer", "private-name", "BOM!")
