@@ -4,8 +4,12 @@ from __future__ import annotations
 
 import json
 import os
-import resource
 import sys
+
+try:
+    import resource
+except ImportError:  # Windows has no POSIX resource module
+    resource = None
 from collections.abc import Callable
 from importlib import metadata
 from pathlib import Path
@@ -268,7 +272,9 @@ def run(engine: str, root: Path) -> dict[str, Any]:
     convert = setup(root)
     setup_ms = round((perf_counter() - start) * 1000, 3)
 
-    def peak_rss_mib() -> float:
+    def peak_rss_mib() -> float | None:
+        if resource is None:
+            return None
         scale = 1024 ** (2 if sys.platform == "darwin" else 1)
         return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / scale, 3)
 

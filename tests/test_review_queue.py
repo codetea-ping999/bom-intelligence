@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import stat
+import sys
 from datetime import UTC, datetime
 from decimal import Decimal
 from http import HTTPStatus
@@ -154,7 +155,8 @@ def test_evaluate_reviewed_cli_uses_original_locations(completed_run: Path) -> N
     assert main([*args, "-o", str(baseline)]) == 2
     assert "private reviewer" not in baseline.read_text()
     assert "verified-id" not in baseline.read_text()
-    assert not stat.S_IMODE(baseline.stat().st_mode) & 0o077
+    if sys.platform != "win32":  # Windows reports no POSIX mode bits
+        assert not stat.S_IMODE(baseline.stat().st_mode) & 0o077
 
     (doc,) = read_results(completed_run)
     corrected = doc.records[0].model_copy(
