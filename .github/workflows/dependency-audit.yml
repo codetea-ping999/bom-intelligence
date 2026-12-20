@@ -1,0 +1,34 @@
+name: Dependency audit
+
+# Known-vulnerability scan of the locked Python dependencies (uv.lock) with
+# pip-audit. Also runs weekly because new advisories appear without code changes.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 21 * * 0" # Sunday 21:17 UTC = Monday 06:17 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  pip-audit:
+    name: pip-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+      - name: Export locked requirements
+        run: uv export --locked --no-hashes --no-emit-project --all-groups -o "$RUNNER_TEMP/requirements-audit.txt"
+      - name: pip-audit
+        run: uvx pip-audit==2.10.1 -r "$RUNNER_TEMP/requirements-audit.txt" --no-deps --disable-pip
