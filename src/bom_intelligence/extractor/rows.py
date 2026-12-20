@@ -70,6 +70,7 @@ def build_records(
     *,
     parser_version: str,
     file_warnings: list[str],
+    method: ExtractionMethod = ExtractionMethod.DETERMINISTIC,
 ) -> tuple[list[BOMRecord], list[str]]:
     """Build one record per row that has a part number.
 
@@ -78,7 +79,7 @@ def build_records(
     """
     by_cat = {c.category: c for c in columns}
     part_col = by_cat["part_number"]
-    evidence = tuple(
+    header_evidence = tuple(
         ExtractionEvidence(field=c.category, source=c.header.source, note="header alias match")
         for c in columns
     )
@@ -92,6 +93,11 @@ def build_records(
                 skipped.append(f"row without part number skipped near {first.cell_range or ''}")
             continue
         warnings = list(row.warnings)
+        row_evidence = tuple(
+            ExtractionEvidence(field=column.category, source=row.cells[column.key].source)
+            for column in columns
+            if column.key in row.cells and row.cells[column.key].text is not None
+        )
 
         def text_of(category: str, cells: dict[str, GridCell] = row.cells) -> GridCell | None:
             col = by_cat.get(category)
@@ -142,11 +148,11 @@ def build_records(
                 costs=tuple(costs),
                 schedules=tuple(schedules),
                 metadata=ExtractionMetadata(
-                    method=ExtractionMethod.DETERMINISTIC,
+                    method=method,
                     confidence=round(confidence, 2),
                     parser_version=parser_version,
                     warnings=tuple(file_warnings + warnings),
-                    evidence=evidence,
+                    evidence=header_evidence + row_evidence,
                 ),
             )
         )

@@ -19,6 +19,7 @@ from pptx.shapes.graphfrm import GraphicFrame
 from pptx.shapes.group import GroupShape
 from pptx.shapes.picture import Picture
 
+from bom_intelligence.file_io import open_regular_file
 from bom_intelligence.models.diagnostics import FailureCode
 from bom_intelligence.models.document import document_type_for_suffix
 from bom_intelligence.profiler.common import (
@@ -27,7 +28,7 @@ from bom_intelligence.profiler.common import (
     ReadError,
     _Model,
     clip,
-    detect_container_problem,
+    inspect_office_stream,
 )
 from bom_intelligence.vocabulary import Vocabulary, default_vocabulary
 
@@ -339,11 +340,12 @@ def profile_powerpoint(
     vocab = vocabulary or default_vocabulary()
     name = display_name or path.name
     doc_type = document_type_for_suffix(path.suffix)
-    problem = detect_container_problem(path)
-    if problem is not None:
-        return PowerPointProfile(file=name, document_type=doc_type, read_error=problem)
     try:
-        prs = Presentation(str(path))
+        with open_regular_file(path) as stream:
+            _, problem = inspect_office_stream(stream)
+            if problem is not None:
+                return PowerPointProfile(file=name, document_type=doc_type, read_error=problem)
+            prs = Presentation(stream)
     except Exception as exc:  # python-pptx raises many types for malformed packages
         return PowerPointProfile(
             file=name,

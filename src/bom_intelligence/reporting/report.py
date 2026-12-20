@@ -50,6 +50,9 @@ BUCKET_LABELS = {
 }
 EXAMPLES_PER_CODE = 2
 EXAMPLE_TEXT_LIMIT = 40
+_BUILTIN_LAYOUTS = frozenset(
+    {"regular_table", "multi_table", "table", "layout", "image", "no_bom_content", "n/a"}
+)
 
 
 def _pct(num: int, den: int) -> float:
@@ -77,14 +80,20 @@ def _sanitize(text: str | None) -> str | None:
 
 
 def build_summary(
-    results: list[DocumentResult], metrics: dict[str, object] | None = None
+    results: list[DocumentResult],
+    metrics: dict[str, object] | None = None,
+    *,
+    shareable: bool = False,
 ) -> dict[str, object]:
     total = len(results)
     formats = Counter(r.document_type.value for r in results)
     dup_groups = {r.duplicate_group for r in results if r.duplicate_group}
     dup_files = sum(1 for r in results if r.duplicate_group)
     codes_per_doc = [{d.code for d in r.diagnostics} for r in results]
-    layouts = Counter(r.layout_hint or "n/a" for r in results)
+    layout_names = [r.layout_hint or "n/a" for r in results]
+    if shareable:
+        layout_names = [name if name in _BUILTIN_LAYOUTS else "other" for name in layout_names]
+    layouts = Counter(layout_names)
 
     strategies = Counter(r.decision.strategy for r in results)
     buckets = Counter(ROUTE_BUCKET[r.decision.strategy] for r in results)
@@ -123,7 +132,7 @@ def build_summary(
         )
 
     examples: dict[str, list[dict[str, object]]] = defaultdict(list)
-    for r in results:
+    for r in [] if shareable else results:
         for d in r.diagnostics:
             bucket = examples[d.code.value]
             if len(bucket) >= EXAMPLES_PER_CODE or any(e["path"] == r.path for e in bucket):
@@ -146,7 +155,7 @@ def build_summary(
 
     bucket_pct = {b: _pct(buckets.get(b, 0), total) for b in BUCKET_LABELS}
     statement = ", ".join(f"{bucket_pct[b]}% {label}" for b, label in BUCKET_LABELS.items())
-    return {
+    summary: dict[str, object] = {
         "tool_version": __version__,
         "documents": total,
         "formats": dict(sorted(formats.items())),
@@ -182,13 +191,15 @@ def build_summary(
                 if scored
                 else None
             ),
-            "documents": scores,
+            **({} if shareable else {"documents": scores}),
         },
-        "examples": dict(sorted(examples.items())),
-        "evaluation": None
-        if metrics is None
-        else {k: v for k, v in metrics.items() if k != "details"},
     }
+    if not shareable:
+        summary["examples"] = dict(sorted(examples.items()))
+        summary["evaluation"] = (
+            None if metrics is None else {k: v for k, v in metrics.items() if k != "details"}
+        )
+    return summary
 
 
 def _write_csvs(results: list[DocumentResult], output: Path) -> None:
@@ -303,6 +314,12 @@ def _markdown(summary: dict[str, object]) -> str:
         )
     lines += ["", "## Routing", "", "| Strategy | Documents |", "|---|---|"]
     lines += [f"| {k} | {v} |" for k, v in dict(s["routing"]).items()]  # type: ignore[call-overload]
+    complexity_info = s["complexity"]
+    assert isinstance(complexity_info, dict)
+    if "documents" not in complexity_info:
+        mean = complexity_info["mean_score"]
+        lines += ["", "## Complexity", "", f"- Mean score: {mean if mean is not None else 'n/a'}"]
+        return "\n".join(lines) + "\n"
     lines += [
         "",
         "## Complexity",
@@ -313,8 +330,6 @@ def _markdown(summary: dict[str, object]) -> str:
         "| Document | Score | Factors |",
         "|---|---|---|",
     ]
-    complexity_info = s["complexity"]
-    assert isinstance(complexity_info, dict)
     for d in sorted(
         complexity_info["documents"],
         key=lambda x: (-(x["score"] if x["score"] is not None else -1), x["path"]),
@@ -334,17 +349,39 @@ def _markdown(summary: dict[str, object]) -> str:
         for k, v in evaluation.items():
             if not isinstance(v, dict):
                 lines.append(f"| {k} | {v} |")
+        ocr = evaluation.get("ocr")
+        if isinstance(ocr, dict):
+            lines += ["", "### OCR evaluation", "", "| Metric | Value |", "|---|---|"]
+            for field in (
+                "records_expected",
+                "records_matched",
+                "record_miss_rate",
+                "false_positive_rate",
+                "field_error_rate",
+                "provenance_accuracy",
+            ):
+                lines.append(f"| {field} | {ocr.get(field)} |")
     return "\n".join(lines) + "\n"
 
 
 def write_report(
-    results: list[DocumentResult], output: Path, metrics: dict[str, object] | None = None
+    results: list[DocumentResult],
+    output: Path,
+    metrics: dict[str, object] | None = None,
+    *,
+    shareable: bool = False,
 ) -> dict[str, object]:
+    if shareable and metrics is not None:
+        raise ValueError("shareable reports do not accept external metrics")
     output.mkdir(parents=True, exist_ok=True)
-    summary = build_summary(results, metrics)
-    (output / "summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    _write_csvs(results, output)
-    (output / "report.md").write_text(_markdown(summary), encoding="utf-8")
+    if shareable and any(output.iterdir()):
+        raise ValueError("shareable report output directory must be empty")
+    summary = build_summary(results, metrics, shareable=shareable)
+    mode = "x" if shareable else "w"
+    with (output / "summary.json").open(mode, encoding="utf-8") as handle:
+        handle.write(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+    if not shareable:
+        _write_csvs(results, output)
+    with (output / "report.md").open(mode, encoding="utf-8") as handle:
+        handle.write(_markdown(summary))
     return summary

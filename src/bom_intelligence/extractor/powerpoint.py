@@ -8,6 +8,7 @@ from pptx import Presentation
 from pptx.shapes.graphfrm import GraphicFrame
 
 from bom_intelligence.extractor.rows import ColumnSpec, GridCell, GridRow, build_records
+from bom_intelligence.file_io import open_regular_file
 from bom_intelligence.models.bom import BOMRecord, SourceReference
 from bom_intelligence.models.diagnostics import (
     Diagnostic,
@@ -17,6 +18,7 @@ from bom_intelligence.models.diagnostics import (
     Severity,
     SuggestedStrategy,
 )
+from bom_intelligence.profiler.common import inspect_office_stream
 from bom_intelligence.profiler.powerpoint import PowerPointProfile, TableHeader, _walk
 
 PARSER_VERSION = "ppt-table/0.1.0"
@@ -77,7 +79,11 @@ def extract_ppt_tables(
     if not headers:
         return [], [], ["no table headers"]
 
-    prs = Presentation(str(path))
+    with open_regular_file(path) as stream:
+        _, problem = inspect_office_stream(stream)
+        if problem is not None:
+            raise ValueError(problem.message)
+        prs = Presentation(stream)
     records: list[BOMRecord] = []
     notes: list[str] = []
     for header in headers:

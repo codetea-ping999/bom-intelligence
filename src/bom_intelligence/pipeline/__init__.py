@@ -16,6 +16,7 @@ from bom_intelligence.pipeline.run import (
     analyze_directory,
     process_document,
     read_results,
+    resume_directory,
 )
 
 __all__ = [
@@ -31,5 +32,6 @@ __all__ = [
     "default_registry",
     "process_document",
     "read_results",
+    "resume_directory",
     "route",
 ]

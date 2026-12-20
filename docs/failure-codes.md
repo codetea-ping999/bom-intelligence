@@ -10,7 +10,9 @@ suggested next strategy (`rule`, `semantic`, `ocr`, `human_review`, `unsupported
 | Code | Group | Meaning |
 |---|---|---|
 | `UNSUPPORTED_FORMAT` | access | No adapter exists for this file format yet. |
+| `LEGACY_CONVERSION_UNVERIFIED` | access | The original or converted file in a recorded legacy conversion is missing, has changed, or failed package validation. |
 | `UNREADABLE_FILE` | access | The file could not be opened or parsed (corrupt, truncated, or wrong format). |
+| `RESOURCE_LIMIT` | access | The document exceeds the resource limits for its format. |
 | `PASSWORD_PROTECTED` | access | The file is encrypted / password protected and cannot be inspected. |
 | `HEADER_NOT_FOUND` | semantic | No row/table contains recognizable BOM header labels. |
 | `HEADER_VARIATION` | semantic | Header labels only partially match known aliases (extra words, variants). |
@@ -24,6 +26,9 @@ suggested next strategy (`rule`, `semantic`, `ocr`, `human_review`, `unsupported
 | `FREEFORM_LAYOUT` | structural | BOM labels are placed in free-form text boxes/shapes rather than a table. |
 | `HIDDEN_CONTENT` | structural | Hidden sheets, rows, or columns contain content that may matter. |
 | `IMAGE_ONLY` | structural | Content appears to be images only; text is not machine-readable without OCR. |
+| `MIXED_TEXT_IMAGE` | structural | The PDF contains both native text and image-only pages. |
+| `OCR_UNAVAILABLE` | access | The local OCR engine could not finish the selected pages. |
+| `OCR_UNCERTAIN` | structural | OCR did not establish a complete, sufficiently legible BOM table. |
 | `EMBEDDED_OBJECT` | structural | Embedded/OLE objects hold content that is not inspected. |
 | `FORMULA_DEPENDENCY` | structural | Values are formulas; results depend on cached values or recalculation. |
 | `EXTERNAL_LINK_DEPENDENCY` | structural | Values depend on links to other workbooks that are not available. |

@@ -1,5 +1,7 @@
 {
   "documents": 19,
+  "results_unscored": 0,
+  "gold_missing": 0,
   "document_success_rate": 1.0,
   "strategy_accuracy": 1.0,
   "failure_class_accuracy": 1.0,
@@ -21,5 +23,11 @@
     "schedule_range": 1.0,
     "milestone_type": 1.0
   },
-  "provenance_accuracy": 1.0
+  "provenance_accuracy": 1.0,
+  "assessment_outcomes": {
+    "candidates": 18,
+    "accept": 3,
+    "review": 15,
+    "reject": 0
+  }
 }

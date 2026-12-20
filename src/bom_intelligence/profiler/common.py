@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import zipfile
-from pathlib import Path
+from typing import BinaryIO
 
 from pydantic import BaseModel, ConfigDict
 
@@ -11,6 +11,10 @@ from bom_intelligence.models.diagnostics import FailureCode
 from bom_intelligence.models.document import DocumentType
 
 OLE_MAGIC = bytes.fromhex("D0CF11E0A1B11AE1")
+MAX_ARCHIVE_BYTES = 128 * 1024**2
+MAX_MEMBER_BYTES = 64 * 1024**2
+MAX_EXPANDED_BYTES = 256 * 1024**2
+MAX_ARCHIVE_MEMBERS = 4096
 
 
 class _Model(BaseModel):
@@ -49,32 +53,50 @@ class KeywordHit(_Model):
     shape_id: int | None = None
 
 
-def detect_container_problem(path: Path) -> ReadError | None:
-    """Classify OOXML container problems without parsing content.
-
-    An OOXML file (xlsx/xlsm/pptx) that is an OLE compound file instead of a ZIP is
-    an encrypted (password-protected) package.
-    """
+def inspect_office_stream(stream: BinaryIO) -> tuple[list[str], ReadError | None]:
+    """Check archive metadata before any parser expands Office package contents."""
     try:
-        with path.open("rb") as handle:
-            head = handle.read(8)
-    except OSError as exc:
-        return ReadError(code=FailureCode.UNREADABLE_FILE, message=str(exc))
-    if head == OLE_MAGIC:
-        return ReadError(
-            code=FailureCode.PASSWORD_PROTECTED,
-            message="OOXML file is an encrypted OLE container (password protected)",
-        )
-    if not zipfile.is_zipfile(path):
-        return ReadError(
+        size = stream.seek(0, 2)
+        stream.seek(0)
+        if stream.read(8) == OLE_MAGIC:
+            return [], ReadError(
+                code=FailureCode.PASSWORD_PROTECTED,
+                message="OOXML file is an encrypted OLE container (password protected)",
+            )
+        if size > MAX_ARCHIVE_BYTES:
+            return [], _archive_limit("compressed size")
+        with zipfile.ZipFile(stream) as archive:
+            members = archive.infolist()
+            if len(members) > MAX_ARCHIVE_MEMBERS:
+                return [], _archive_limit("number of entries")
+            if any(member.file_size > MAX_MEMBER_BYTES for member in members):
+                return [], _archive_limit("expanded entry size")
+            if sum(member.file_size for member in members) > MAX_EXPANDED_BYTES:
+                return [], _archive_limit("total expanded size")
+            if any(member.flag_bits & 1 for member in members):
+                return [], ReadError(
+                    code=FailureCode.PASSWORD_PROTECTED,
+                    message="Office package has encrypted entries",
+                )
+            names = [member.filename for member in members]
+            if len(set(names)) != len(names):
+                return [], ReadError(
+                    code=FailureCode.UNREADABLE_FILE,
+                    message="Office package contains duplicate entry names",
+                )
+            return names, None
+    except (OSError, UnicodeError, zipfile.BadZipFile):
+        return [], ReadError(
             code=FailureCode.UNREADABLE_FILE, message="not a valid OOXML (ZIP) package"
         )
-    return None
+    finally:
+        stream.seek(0)
 
 
-def zip_members(path: Path) -> list[str]:
-    with zipfile.ZipFile(path) as archive:
-        return archive.namelist()
+def _archive_limit(reason: str) -> ReadError:
+    return ReadError(
+        code=FailureCode.RESOURCE_LIMIT, message=f"Office package exceeds {reason} limit"
+    )
 
 
 def clip(text: str, limit: int = 200) -> str:

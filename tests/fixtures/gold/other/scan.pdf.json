@@ -2,8 +2,8 @@
   "path": "other/scan.pdf",
   "expected_strategy": "ocr",
   "expected_codes": [
-    "UNSUPPORTED_FORMAT"
+    "IMAGE_ONLY"
   ],
-  "layout_hint": null,
+  "layout_hint": "image_only",
   "records": []
 }

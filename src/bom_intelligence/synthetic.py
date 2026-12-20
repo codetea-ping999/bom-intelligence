@@ -163,8 +163,12 @@ def legacy_xls(path: Path) -> None:
     path.write_bytes(OLE_MAGIC + b"\x00" * 504)
 
 
-def pdf_placeholder(path: Path) -> None:
-    path.write_bytes(b"%PDF-1.4\n% synthetic placeholder\n%%EOF\n")
+def scanned_pdf(path: Path) -> None:
+    from PIL import Image, ImageDraw
+
+    with Image.new("RGB", (520, 280), "white") as scan:
+        ImageDraw.Draw(scan).text((40, 80), "Synthetic image-only document", fill="black")
+        scan.save(path, format="PDF", resolution=144)
 
 
 def _png(width: int = 4, height: int = 4) -> bytes:
@@ -282,7 +286,7 @@ FIXTURES: dict[str, Builder] = {
     "powerpoint/grouped_shapes.pptx": ppt_grouped_shapes,
     "powerpoint/image_heavy.pptx": ppt_image_heavy,
     "powerpoint/embedded_object.pptx": ppt_embedded_object,
-    "other/scan.pdf": pdf_placeholder,
+    "other/scan.pdf": scanned_pdf,
 }
 
 

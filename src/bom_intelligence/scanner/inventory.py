@@ -21,7 +21,7 @@ from bom_intelligence.models.document import DocumentType, document_type_for_suf
 DIRECTORY_UNREADABLE = "DIRECTORY_UNREADABLE"
 
 SUPPORTED_TYPES: frozenset[DocumentType] = frozenset(
-    {DocumentType.XLSX, DocumentType.XLSM, DocumentType.PPTX}
+    {DocumentType.XLSX, DocumentType.XLSM, DocumentType.PPTX, DocumentType.PDF, DocumentType.IMAGE}
 )
 """Types with a profiler today. Others are inventoried but marked unsupported."""
 

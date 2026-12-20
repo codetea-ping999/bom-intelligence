@@ -23,7 +23,7 @@ def test_summary_counts(run: tuple[Path, list[DocumentResult]]) -> None:
     s = build_summary(results)
     assert s["documents"] == 19
     assert s["formats"] == {"pdf": 1, "pptx": 5, "xls": 1, "xlsx": 12}
-    assert s["access"] == {"unreadable": 1, "password_protected": 1, "unsupported_format": 2}
+    assert s["access"] == {"unreadable": 1, "password_protected": 1, "unsupported_format": 1}
     assert s["routing_buckets"] == {
         "deterministic": 6,
         "semantic_candidate": 7,
@@ -38,7 +38,7 @@ def test_summary_counts(run: tuple[Path, list[DocumentResult]]) -> None:
 def test_structural_vs_semantic_separated(run: tuple[Path, list[DocumentResult]]) -> None:
     _, results = run
     groups = build_summary(results)["blocking_documents_by_group"]
-    assert groups == {"access": 4, "structural": 5, "semantic": 3, "unknown": 1}
+    assert groups == {"access": 3, "structural": 6, "semantic": 3, "unknown": 1}
 
 
 def test_complexity_exposes_factors(run: tuple[Path, list[DocumentResult]]) -> None:

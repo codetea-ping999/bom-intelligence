@@ -15,6 +15,7 @@ from openpyxl.cell.cell import Cell, MergedCell
 from openpyxl.utils import get_column_letter, range_boundaries
 from openpyxl.worksheet.worksheet import Worksheet
 
+from bom_intelligence.file_io import open_regular_file
 from bom_intelligence.models.diagnostics import FailureCode
 from bom_intelligence.models.document import document_type_for_suffix
 from bom_intelligence.profiler.common import (
@@ -23,10 +24,9 @@ from bom_intelligence.profiler.common import (
     ReadError,
     _Model,
     clip,
-    detect_container_problem,
+    inspect_office_stream,
     range_bounds,
     ranges_intersect,
-    zip_members,
 )
 from bom_intelligence.vocabulary import Vocabulary, default_vocabulary
 
@@ -324,15 +324,14 @@ def profile_excel(
     vocab = vocabulary or default_vocabulary()
     name = display_name or path.name
     doc_type = document_type_for_suffix(path.suffix)
-    problem = detect_container_problem(path)
-    if problem is not None:
-        return ExcelProfile(file=name, document_type=doc_type, read_error=problem)
     try:
-        members = zip_members(path)
-        with warnings.catch_warnings():
+        with open_regular_file(path) as stream, warnings.catch_warnings():
+            members, problem = inspect_office_stream(stream)
+            if problem is not None:
+                return ExcelProfile(file=name, document_type=doc_type, read_error=problem)
             warnings.simplefilter("ignore")
             wb = load_workbook(
-                path, read_only=False, keep_vba=False, data_only=False, keep_links=True
+                stream, read_only=False, keep_vba=False, data_only=False, keep_links=True
             )
     except Exception as exc:  # openpyxl raises many types for malformed packages
         return ExcelProfile(

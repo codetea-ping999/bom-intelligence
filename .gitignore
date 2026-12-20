@@ -25,6 +25,7 @@ samples/*
 # Generated reports
 reports/*
 !reports/.gitkeep
+/runs/
 
 # Secrets
 .env
