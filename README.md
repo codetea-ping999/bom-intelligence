@@ -81,6 +81,10 @@ number from `results.jsonl` and writes `summary.json`, `documents.csv`,
 `diagnostics.csv` and `report.md`, including the
 "X% deterministic, Y% semantic candidate, Z% OCR/human review" headline.
 
+The inventory rejects file symlinks and other non-regular inputs such as pipes. Keep
+input directories stable during a run: scanning and parsing are separate operations,
+and these checks do not sandbox untrusted documents or protect against concurrent changes.
+
 Header aliases live in `src/bom_intelligence/data/aliases.json`; pass `--aliases my.json`
 to `profile`/`analyze` to use your own.
 

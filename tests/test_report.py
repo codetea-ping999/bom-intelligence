@@ -59,7 +59,9 @@ def test_report_reproducible_from_stored_results(
     a = write_report(results, tmp_path / "a")
     b = write_report(read_results(out), tmp_path / "b")
     assert a == b
-    assert (tmp_path / "a" / "report.md").read_text() == (tmp_path / "b" / "report.md").read_text()
+    assert (tmp_path / "a" / "report.md").read_text(encoding="utf-8") == (
+        tmp_path / "b" / "report.md"
+    ).read_text(encoding="utf-8")
     summary = json.loads((tmp_path / "a" / "summary.json").read_text(encoding="utf-8"))
     assert summary["documents"] == 19
     with (tmp_path / "a" / "documents.csv").open(encoding="utf-8-sig") as handle:
