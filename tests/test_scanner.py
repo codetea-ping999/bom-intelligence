@@ -4,6 +4,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -103,6 +104,31 @@ def test_directory_junction_is_not_followed(tmp_path: Path) -> None:
         os.rmdir(root / "linked")  # removes the junction only, never the target
     assert names == ["inside.xlsx"]
     assert (outside / "private.xlsx").exists()
+
+
+def test_directory_with_unreadable_attributes_is_not_descended(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = tmp_path / "input"
+    (root / "blocked").mkdir(parents=True)
+    (root / "blocked" / "hidden.xlsx").write_bytes(b"hidden")
+    (root / "sibling").mkdir()
+    (root / "sibling" / "ok.xlsx").write_bytes(b"ok")
+    blocked = root.resolve() / "blocked"
+    real_lstat = os.lstat
+
+    def fake_lstat(path: Any, *args: Any, **kwargs: Any) -> os.stat_result:
+        if Path(os.fspath(path)) == blocked:
+            raise PermissionError(13, "denied", os.fspath(path))
+        return real_lstat(path, *args, **kwargs)
+
+    monkeypatch.setattr(os, "lstat", fake_lstat)
+    entries = scan_directory(root)
+    by_path = {e.path: e for e in entries}
+    assert "blocked/hidden.xlsx" not in by_path
+    assert by_path["sibling/ok.xlsx"].sha256 is not None
+    assert by_path["blocked/"].error is not None
+    assert by_path["blocked/"].error.code == "DIRECTORY_UNREADABLE"
 
 
 @pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="requires FIFO support")
