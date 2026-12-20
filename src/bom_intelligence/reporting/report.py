@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from bom_intelligence import __version__
+from bom_intelligence.models.bom import ExtractionMethod
 from bom_intelligence.models.diagnostics import (
     FAILURE_CODE_INFO,
     FailureCode,
@@ -175,7 +176,11 @@ def build_summary(
             "succeeded": len(succeeded),
             "success_rate_of_routed": _pct(len(succeeded), len(routed_det)),
             "success_rate_of_all_documents": _pct(len(succeeded), total),
-            "records": sum(len(r.records) for r in results),
+            "records": sum(
+                record.metadata.method is ExtractionMethod.DETERMINISTIC
+                for result in results
+                for record in result.records
+            ),
         },
         "blocking_documents_by_group": group_docs,
         "failure_taxonomy": taxonomy,
@@ -289,7 +294,7 @@ def _markdown(summary: dict[str, object]) -> str:
         f"- Routed to deterministic extractors: {det['routed']}",
         f"- Succeeded: {det['succeeded']} ({det['success_rate_of_routed']}% of routed, "
         f"{det['success_rate_of_all_documents']}% of all documents)",
-        f"- Records extracted: {det['records']}",
+        f"- Records extracted deterministically: {det['records']}",
         "",
         "## Structural vs semantic blockers",
         "",
