@@ -1,0 +1,39 @@
+version: 2
+updates:
+  # Python dependencies (uv.lock). Security updates are always opened; routine
+  # version updates are grouped weekly to keep the PR count low.
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 5
+    # Wait a week after a release before proposing it (supply-chain hygiene;
+    # security updates are not delayed).
+    cooldown:
+      default-days: 7
+    groups:
+      python-minor-and-patch:
+        update-types: ["minor", "patch"]
+    labels: ["dependencies"]
+
+  # GitHub Actions. Actions are pinned to commit SHAs, so Dependabot is the
+  # mechanism that keeps those pins current.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 5
+    # Wait a week after a release before proposing it (supply-chain hygiene;
+    # security updates are not delayed).
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    labels: ["dependencies"]
