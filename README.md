@@ -2,6 +2,26 @@
 
 Explainable BOM document intelligence for heterogeneous Excel, PowerPoint, PDF, and image-based source documents.
 
+
+![Conceptual BOM Intelligence workflow: source files, routing, evidence validation, and accept/review/reject outcomes](docs/assets/bom-hero.svg)
+
+**From mixed-format documents to traceable records, without making an AI guess the default.**
+
+| Capability | What the baseline PoC provides |
+| --- | --- |
+| Inspect | Inventory, profile and diagnose heterogeneous office documents and PDFs |
+| Extract | Deterministic extraction for recognized tables; optional local OCR, with human confirmation |
+| Verify | Canonical records, source evidence checks and explainable accept/review/reject decisions |
+| Review | Local browser review queue, resumable batch checkpoints, reproducible reports |
+
+**Try the synthetic workflow first:** Python 3.11+ and `uv` are required. Follow the [quick start](#quick-start) to generate sample documents, analyze them and evaluate results. The baseline does not require a model. Optional field-mapping experiments use an explicitly selected local Ollama model; the batch does not automatically invoke one.
+
+**Maturity:** baseline PoC (v0.1.0). The semantic-provider contract and separate field mapping are available; representative sanitized-document evaluation is still pending. See the [roadmap](ROADMAP.md), [evaluation procedure](docs/representative-evaluation.md), and [security guidance](SECURITY.md).
+
+> **Public repository: synthetic fixtures only.** Never commit actual company documents or confidential derived data. Do not treat this PoC as an untrusted-file sandbox or a production-certified system.
+
+日本語：Excel・PowerPoint・PDF等から、原本の根拠を追跡できるBOM候補を抽出・検証する試作です。まずは合成データによる評価をお試しください。AIは任意の補助であり、確信の持てない候補は確認・却下に振り分けます。
+
 ## Why this project exists
 
 Real-world BOM-related documents often contain part numbers, cost information, and schedule/milestone data in inconsistent layouts and formats. Fixed-position macros work only when the input structure is predictable. This project aims to **measure and explain where that assumption breaks**, then apply the simplest reliable extraction strategy for each case.
