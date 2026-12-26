@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title description">
+<title id="title">BOM Intelligence — evidence-first document extraction</title>
+<desc id="description">Conceptual workflow from synthetic source files through deterministic routing and source validation to accepted records, human review, or rejection.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101D2E"/><stop offset="1" stop-color="#152E37"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#557B87" stroke-opacity=".11"/></pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#70D9BD"/></marker>
+</defs>
+<rect width="1200" height="520" rx="18" fill="url(#bg)"/>
+<rect width="1200" height="520" rx="18" fill="url(#grid)"/>
+<g font-family="Arial, Helvetica, sans-serif">
+  <rect x="46" y="38" width="10" height="10" rx="3" fill="#75E2BC"/>
+  <text x="68" y="49" font-size="14" font-weight="700" letter-spacing="2" fill="#A8D1D0">CODETEA / DOCUMENT INTELLIGENCE</text>
+  <text x="46" y="112" font-size="49" font-weight="700" fill="#F3FAFA">BOM Intelligence</text>
+  <text x="48" y="147" font-size="20" fill="#AED0D0">Extract with evidence. Review what remains uncertain.</text>
+  <rect x="958" y="45" width="194" height="30" rx="15" fill="#27474B" stroke="#46716B"/>
+  <text x="1055" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#B9F2D9">BASELINE PoC · v0.1</text>
+  <path d="M46 180H1152" fill="none" stroke="#37535E"/>
+  <g font-size="12" font-weight="700" letter-spacing="1.2" fill="#8DAAAE">
+    <text x="46" y="210">01 / SOURCE</text><text x="334" y="210">02 / STRATEGY</text><text x="632" y="210">03 / EVIDENCE</text><text x="930" y="210">04 / OUTCOME</text>
+  </g>
+  <g fill="#142B38" stroke="#41616A">
+    <rect x="46" y="226" width="232" height="214" rx="12"/>
+    <rect x="334" y="226" width="242" height="214" rx="12"/>
+    <rect x="632" y="226" width="242" height="214" rx="12"/>
+    <rect x="930" y="226" width="222" height="214" rx="12"/>
+  </g>
+  <g font-size="17" font-weight="700" fill="#F2FAFA"><text x="64" y="255">Mixed documents</text><text x="352" y="255">Route explicitly</text><text x="650" y="255">Validate candidates</text><text x="948" y="255">Decide &amp; report</text></g>
+  <g fill="#24434B" stroke="#43636A">
+    <rect x="64" y="273" width="90" height="38" rx="6"/><rect x="166" y="273" width="94" height="38" rx="6"/>
+    <rect x="64" y="323" width="90" height="38" rx="6"/><rect x="166" y="323" width="94" height="38" rx="6"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#E5F4F2" text-anchor="middle"><text x="109" y="297">EXCEL</text><text x="213" y="297">PPTX</text><text x="109" y="347">PDF</text><text x="213" y="347">IMAGE</text></g>
+  <text x="64" y="391" font-size="14" fill="#9CBABC">Scan · Profile · Diagnose</text>
+  <g fill="#24434B" stroke="#43636A"><rect x="352" y="273" width="206" height="39" rx="6"/><rect x="352" y="323" width="206" height="39" rx="6"/><rect x="352" y="373" width="206" height="39" rx="6"/></g>
+  <g font-size="14" font-weight="700" fill="#DCF5EB"><text x="365" y="297">Deterministic parser</text><text x="365" y="347">OCR when enabled</text><text x="365" y="397">Human / semantic review</text></g>
+  <g fill="#24434B" stroke="#43636A"><rect x="650" y="273" width="206" height="39" rx="6"/><rect x="650" y="323" width="206" height="39" rx="6"/><rect x="650" y="373" width="206" height="39" rx="6"/></g>
+  <g font-size="14" font-weight="700" fill="#DCF5EB"><text x="663" y="297">Canonical BOM schema</text><text x="663" y="347">Source location &amp; value</text><text x="663" y="397">Confidence + reasons</text></g>
+  <g><rect x="948" y="273" width="186" height="39" rx="6" fill="#1D5247"/><rect x="948" y="323" width="186" height="39" rx="6" fill="#594D2F"/><rect x="948" y="373" width="186" height="39" rx="6" fill="#503D44"/></g>
+  <g font-size="14" font-weight="700"><text x="961" y="297" fill="#B7F4D2">ACCEPT</text><text x="961" y="347" fill="#FCE2AE">REVIEW</text><text x="961" y="397" fill="#FFC4C4">REJECT</text></g>
+  <g stroke="#70D9BD" stroke-width="2.6" fill="none" marker-end="url(#arr)"><path d="M287 330H324"/><path d="M585 330H622"/><path d="M883 330H920"/></g>
+  <text x="46" y="478" font-size="15" font-weight="700" fill="#8DE5CA">Deterministic-first · Reproducible reporting · AI optional</text>
+  <text x="1152" y="478" text-anchor="end" font-size="13" fill="#9CBABC">Conceptual workflow · Synthetic-only illustration</text>
+</g></svg>
